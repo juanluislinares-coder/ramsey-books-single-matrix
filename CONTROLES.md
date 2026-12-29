@@ -16,11 +16,14 @@ Las pruebas de los once teoremas se consultan en [Indice.lean](Indice.lean). Los
 | (80,81) | 161 | 161 |
 | (108,109) | 217 | 217 |
 
+- `ejemplos/cocientes.py` repite la muestra al azar de la fila 8 y recorre los 65 testigos. Mide los tres cocientes del teorema 7 que se citan en el problema abierto 4. En la muestra al azar, los mayores son 0,750 para los grados, 1,057 para la norma, 0,333 en los cortes sorteados y 0,200 en los de un punto. En los testigos son 0,074, 1,677 y 0,550, este último en los cortes de un punto.
+- `ejemplos/ciclos.py` cuenta uno a uno los ciclos de cuatro que pasan por cada arista y los compara con (28) y (29).
+
 Las instrucciones están en [README.md](README.md). La huella SHA-256 del listado con cabecera y saltos de línea LF es `46cfefdaff376bcd96a1fbc0875611e9012d2f631a7a684a091c5b04beb9e53f`. El archivo [Testigos.sha256](ejemplos/Testigos.sha256) identifica los 65 testigos de [la publicación anterior](https://doi.org/10.5281/zenodo.25735839).
 
 ## Tabla 2, fila por fila
 
-La columna de origen identifica los programas del desarrollo. Se consignan sus huellas al final para distinguir versiones. Los programas históricos y los datos de búsqueda se conservan aparte. «Histórico» indica una cifra del registro de desarrollo que la entrega no regenera. Los catorce registros consignaron cero desacuerdos. La prueba formal de una proposición y el recuento de una muestra son verificaciones diferentes.
+La columna de origen identifica los programas del desarrollo. Se consignan sus huellas al final para distinguir versiones. Los programas históricos y los datos de búsqueda se conservan aparte. «Histórico» indica una cifra del registro de desarrollo que la entrega no regenera. Los quince registros consignaron cero desacuerdos. La prueba formal de una proposición y el recuento de una muestra son verificaciones diferentes.
 
 | Fila | Entradas | Casos | Origen y semilla, cuando procede | Alcance de la entrega |
 |---:|---|---:|---|---|
@@ -38,12 +41,13 @@ La columna de origen identifica los programas del desarrollo. Se consignan sus h
 | 12 | Censo de 10 puntos por dos procedimientos | 1.270.080 | cuenta10 y todos10 | Histórico |
 | 13 | Ecuación (25), corte, componentes y uniones | 2.599 | comprueba_seccion9, 11 | Histórico, con 4 testigos públicos repetidos por separado |
 | 14 | Dos mitades, rango pleno o corango 1 | 1.793 | comprueba_seccion9 | Histórico, con 4 rangos certificados de nuevo |
+| 15 | Teorema 11, (28) y (29) en 24 grafos regulares al azar de 6 a 18 puntos | 1.760 | ciclos, 2912 | `ejemplos/ciclos.py` |
 
 La fila 13 reúne 2.584 registros de búsqueda, incluidos 62 repetidos, 11 ejemplos de [28] y cuatro de [20]. Hay 156 entradas conexas, 650 con varias componentes pares y 1.793 con dos mitades impares. En estas últimas hay 1.077 de rango pleno y 716 de corango uno. El caso de corango dos se demuestra en Lean sin asumir que se conozca una coloración que lo realice.
 
 ## Historical checks
 
-Rows 4–6 can be rerun with the independent integer checker. The remaining counts document development experiments. The four balanced public witnesses overlap with rows 13–14. The two rows describe a specific sample with repeated records, not a count of isomorphism classes. No observed instance had corank two. The proof covers that case.
+Rows 4–6 can be rerun with the independent integer checker, and row 15 with `ejemplos/ciclos.py`. The quotients in Open Problem 4 can be rerun with `ejemplos/cocientes.py`. The remaining counts document development experiments. The four balanced public witnesses overlap with rows 13–14. The two rows describe a specific sample with repeated records, not a count of isomorphism classes. No observed instance had corank two. The proof covers that case.
 
 ## Huellas de procedencia de los controles históricos
 

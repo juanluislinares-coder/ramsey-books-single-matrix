@@ -1,8 +1,8 @@
 # Una matriz para los números de Ramsey de libros
 
-**Juan Luis Linares Oyarzún** · [ORCID 0009-0007-6510-8409](https://orcid.org/0009-0007-6510-8409) · versión 1.1.0 · 29 de diciembre de 2026
+**Juan Luis Linares Oyarzún** · [ORCID 0009-0007-6510-8409](https://orcid.org/0009-0007-6510-8409) · versión 1.2.0 · 29 de diciembre de 2026
 
-[Zenodo · 10.5281/zenodo.25761533](https://doi.org/10.5281/zenodo.25761533) · [Repositorio / Repository](https://github.com/juanluislinares-coder/ramsey-books-single-matrix)
+[Zenodo · 10.5281/zenodo.25761864](https://doi.org/10.5281/zenodo.25761864) · [Repositorio / Repository](https://github.com/juanluislinares-coder/ramsey-books-single-matrix)
 
 [Artículo en español](Articulo.pdf) · [English article](Article.pdf) · [TeX en español](Articulo.tex) · [English TeX](Article.tex) · [Índice de pruebas](Indice.lean) · [Controles y datos](CONTROLES.md)
 
@@ -16,6 +16,14 @@ La matriz simétrica T permite leer en cada entrada fuera de la diagonal de su c
 | **10** | En el tercer caso del 9, los bloques diagonales tienen espectros opuestos y los laplacianos son coespectrales si al bloque cruzado le faltan a lo más dos unidades de rango. En ese caso b = a + 1. | La extensión a tres o más unidades se deja abierta. |
 
 El teorema 11 añade dos identidades para los ciclos de cuatro cuando N = 2(a+b) y la diagonal ajustada se anula. Si se evitan ambos libros, invertir una sola arista no reduce la cantidad de ciclos de cuatro con un número par de aristas azules.
+
+## Cambios de la versión 1.2.0 · Changes in version 1.2.0
+
+- Se corrige el problema abierto 4. La versión 1.1.0 daba 1,06 y 0,33 como cocientes mayores de la norma y de los cortes. Esas cifras valen para las 267 coloraciones al azar. En las 65 de la obra citada llegan a 1,68 y 0,55. `ejemplos/cocientes.py` repite las medidas.
+- S1N se describe como inteligencia artificial de optimización creada por el autor y se nombra en el resumen. El teorema 11 se anuncia en el resumen y en la introducción y tiene su fila en la tabla 2. Cada fórmula numerada lleva su fuente.
+- No cambia ningún enunciado, demostración ni módulo de Lean.
+
+Open Problem 4 is corrected. Version 1.1.0 gave 1.06 and 0.33 as the largest norm and cut quotients. Those values hold for the 267 random colorings. In the 65 colorings of the cited work they reach 1.68 and 0.55. S1N is described as an artificial intelligence system for optimization created by the author. Theorem 11 is announced in the abstract and introduction, and every numbered formula states its source. No statement, proof or Lean module has changed.
 
 ## Comprobación de los once enunciados
 
@@ -52,7 +60,7 @@ Las declaraciones precisas, incluidos sus supuestos, están en los archivos Lean
 
 ## Parámetros, grafo de Delsarte, testigos y PDF
 
-El [archivo completo de Zenodo](https://zenodo.org/records/25761533/files/Matriz_unica_v1.1.0.zip?download=1) incluye los dos PDF, el listado de parámetros y los 65 testigos. En el árbol de fuentes se conservan sus programas y las huellas de los datos. Para repetir el conteo desde las fuentes, copie los 65 archivos de [la edición original](https://doi.org/10.5281/zenodo.25735839) en `ejemplos/witnesses/`, respetando los nombres de `ejemplos/Testigos.sha256`. Desde la raíz del archivo completo, compruebe las huellas antes de generar archivos adicionales.
+El [archivo completo de Zenodo](https://zenodo.org/records/25761864/files/Matriz_unica_v1.2.0.zip?download=1) incluye los dos PDF, el listado de parámetros y los 65 testigos. En el árbol de fuentes se conservan sus programas y las huellas de los datos. Para repetir el conteo desde las fuentes, copie los 65 archivos de [la edición original](https://doi.org/10.5281/zenodo.25735839) en `ejemplos/witnesses/`, respetando los nombres de `ejemplos/Testigos.sha256`. Desde la raíz del archivo completo, compruebe las huellas antes de generar archivos adicionales.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
@@ -60,10 +68,12 @@ cd ejemplos
 lean -j1 --run Contraste.lean ../parametros.tsv
 shasum -a 256 -c Testigos.sha256
 lean -j1 --run Testigos.lean witnesses
+python3 cocientes.py witnesses
+python3 ciclos.py
 cd ..
 ```
 
-Los dos programas de esta carpeta sólo requieren Lean y Std. Desde el árbol de fuentes, use para Contraste la ruta al listado que genera el guion de verificación. Para componer ambos artículos con pdfLaTeX, incluidos los dibujos vectoriales y los enlaces internos, ejecute dos pasadas por idioma. Se necesitan los paquetes de TeX de los preámbulos, entre ellos TikZ, Latin Modern y Babel en español e inglés.
+Los dos programas en Lean de esta carpeta sólo requieren Lean y Std. `cocientes.py` mide los tres cocientes del problema abierto 4 y necesita Python con NumPy. `ciclos.py` cuenta uno a uno los ciclos de cuatro del teorema 11 y sólo necesita Python. Desde el árbol de fuentes, use para Contraste la ruta al listado que genera el guion de verificación. Para componer ambos artículos con pdfLaTeX, incluidos los dibujos vectoriales y los enlaces internos, ejecute dos pasadas por idioma. Se necesitan los paquetes de TeX de los preámbulos, entre ellos TikZ, Latin Modern y Babel en español e inglés.
 
 ```sh
 for fuente in Articulo Article
@@ -77,7 +87,7 @@ done
 
 **A single matrix for book Ramsey numbers.** Read `Article.pdf` or compile [Article.tex](Article.tex) twice. The four highlighted results concern feasible parameter sets for every excess, quantitative bounds, connected components and spectral symmetry. Theorem 11 also gives exact identities for four-cycles when N = 2(a+b) and the adjusted diagonal vanishes. Feasible parameters alone do not certify graphs. See Section 10 for the scope of the formalization and the distinction between proofs and experiments.
 
-Use Lean 4.29.1 and the pinned Lake manifest. Run `lake exe cache get` followed by `bash verificar.sh`, or set `MATHLIB_PROYECTO` to a project with the exact dependencies already built. The script checks 37 modules with Lean and leanchecker, audits the declarations indexed above, regenerates 1,591 parameter rows and runs 7,130 finite tests. The two additional programs in ejemplos require only Lean and Std. Contraste independently checks the parameter table and counts all 29,403 edges of the Delsarte example. Use the commands above in the [full archive](https://zenodo.org/records/25761533/files/Matriz_unica_v1.1.0.zip?download=1) to check all hashes and recount the 65 public colorings. Historical samples in Table 2 are documented in [CONTROLES.md](CONTROLES.md). The archive excludes private searches.
+Use Lean 4.29.1 and the pinned Lake manifest. Run `lake exe cache get` followed by `bash verificar.sh`, or set `MATHLIB_PROYECTO` to a project with the exact dependencies already built. The script checks 37 modules with Lean and leanchecker, audits the declarations indexed above, regenerates 1,591 parameter rows and runs 7,130 finite tests. The two additional Lean programs in ejemplos require only Lean and Std. `cocientes.py` (Python with NumPy) measures the quotients in Open Problem 4, and `ciclos.py` (Python) counts the four-cycles of Theorem 11 one by one. Contraste independently checks the parameter table and counts all 29,403 edges of the Delsarte example. Use the commands above in the [full archive](https://zenodo.org/records/25761864/files/Matriz_unica_v1.2.0.zip?download=1) to check all hashes and recount the 65 public colorings. Historical samples in Table 2 are documented in [CONTROLES.md](CONTROLES.md). The archive excludes private searches.
 
 ## Licencias · Licenses
 
