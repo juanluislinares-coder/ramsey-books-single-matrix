@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=23pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{microtype,graphicx,xcolor,tikz,booktabs,longtable,array,calc,fancyhdr}
+\definecolor{Ink}{HTML}{172942}
+\definecolor{Accent}{HTML}{006F70}
+\definecolor{Muted}{HTML}{455B70}
+\definecolor{Tint}{HTML}{EDF6F4}
+\definecolor{RedEdge}{HTML}{BC4636}
+\definecolor{BlueEdge}{HTML}{265C9B}
+\usepackage[unicode,colorlinks,linkcolor=Accent,urlcolor=Accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A single matrix for book Ramsey numbers},
+ pdfauthor={Juan Luis Linares Oyarzún},pdfsubject={Graph theory and spectral combinatorics}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\widowpenalty=8000\clubpenalty=8000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{Accent}BOOK RAMSEY NUMBERS}
+\fancyhead[R]{\sffamily\footnotesize\color{Muted}Juan Luis Linares Oyarzún}
+\fancyfoot[L]{\sffamily\footnotesize\color{Muted}A single matrix \enspace $|$ \enspace December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Accent!35}\leaders\hrule height 0.4pt\hfill}}
+\newcommand{\seccion}[1]{\section*{\sffamily\color{Ink}#1}\addcontentsline{toc}{section}{#1}}
+\newenvironment{result}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+  {\color{Accent}\rule{\linewidth}{0.85pt}}\par\vspace{-4pt}
+  {\sffamily\bfseries\color{Accent}THEOREM #1\enspace\textbar\enspace #2}\par\smallskip}
+  {\par\vspace{-3pt}{\color{Accent!40}\rule{\linewidth}{0.45pt}}\end{minipage}\par\medskip}
+\newenvironment{auxresult}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}
+  {\sffamily\bfseries\color{Accent}Theorem #1.\enspace}}{\end{minipage}\par\smallskip}
+\newcommand{\jump}[2]{\hyperref[thm:#1]{\textsf{\bfseries #1}\enspace\textsf{#2}}}
+\newcounter{none}
+\begin{document}
+\raggedbottom
+\thispagestyle{empty}
+\pdfbookmark[1]{Title and abstract}{titulo}
+{\sffamily\bfseries\color{Accent}\small GRAPH THEORY\hfill 29 DECEMBER 2026}\par
+{\color{Accent}\rule{\linewidth}{1pt}}\par\vspace{10mm}
+{\fontsize{28}{32}\selectfont\bfseries\color{Ink}A single matrix for\\book Ramsey numbers\par}
+\vspace{5mm}
+{\large Juan Luis Linares Oyarzún}\hfill
+{\small\sffamily\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\par
+\vspace{5mm}
+\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{Tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\jump{6}{Parameters for every excess} & \jump{7}{Three quantitative bounds}\\[2.5pt]
+\jump{9}{Deficit components} & \jump{10}{Symmetry between the halves}
+\end{tabular*}
+\end{minipage}}\endgroup
+\vspace{4mm}
+{\color{Ink}\sffamily\large\bfseries Abstract}\par
+
+A book \(B_k\) consists of \(k\) triangles sharing an edge. For a red-blue coloring of \(K_N\), we encode the two forbidden books \(B_a\) and \(B_b\) in a single symmetric matrix \(T\). Its square records how many pages each edge lacks relative to the allowed maximum.
+
+\textbf{Parameters and quasirandomness.} For each integer excess \(c\ge2\) we construct infinitely many strongly regular parameter sets of order \(N=2(a+b)+c\) satisfying integrality, both Krein inequalities and the absolute bound (Theorem 6). Existence of the corresponding graphs is a separate question. Suppose \(N\ge2(a+b)-s\), \(N\ge2\), \(0\le s\le N\) and \((b-a)^2\le M=(s+1)N\). Every coloring avoiding both books satisfies three explicit bounds (Theorem 7). The squared adjusted degree difference is at most \(6M\), the squared operator norm of \(T\) is at most \(14M\), and the color discrepancy between disjoint vertex sets \(X,Y\) is at most \(\sqrt{7M|X||Y|}\). Examples attain the order of the last two bounds.
+
+\textbf{Components and spectra.} For \(N=2(a+b)\), if all rows have the same sum \(\rho=\pm1\), the Laplacian \(L\) of the deficits satisfies \(T^2=I+4L\). For colorings avoiding both books, the positive-deficit graph is connected, has several components all of even order, or splits into two odd halves. In the last case we obtain spectral symmetry if the cross block has corank at most two (Theorems 9 and 10).
+
+\vfill\small\textbf{Keywords} · Ramsey numbers, book graphs, strongly regular graphs, Seidel matrix, Krein conditions, quasirandom colorings, formal verification.
+\par\smallskip{\footnotesize\sffamily\color{Muted}© 2026 Juan Luis Linares Oyarzún \enspace $|$ \enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} \enspace $|$ \enspace Code \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache-2.0} \enspace $|$ \enspace v1.1.0}\par
+
+\clearpage\normalsize
+\seccion{1. Introduction}\label{introduction}
+
+The Ramsey number \(R(B_a,B_b)\) is the least \(N\) such that every coloring in red and blue of the edges of the complete graph \(K_N\) contains a red book \(B_a\) or a blue book \(B_b\). The known values are collected in {[}\hyperref[ref:3]{3}, Section 5.3{]}. Two conjectures organize the subject.
+
+\textbf{Conjecture 1} (Rousseau and Sheehan {[}\hyperref[ref:1]{1}{]}). There exists a constant \(C\) such that \(R(B_a,B_b)\le2(a+b)+C\) for all \(a,b\ge1\).
+
+\textbf{Conjecture 2} (Faudree, Rousseau and Sheehan {[}\hyperref[ref:2]{2}{]}). There exists a constant \(C\) such that \(2(s+q)-N\le C\) for every nontrivial strongly regular graph with parameters \((N,k,\lambda,\mu)\), where \(s=k-\lambda-1\) and \(q=k-\mu\).
+
+The first implies the second {[}\hyperref[ref:2]{2}{]}. Chen, Lin and You proved that \(R(B_a,B_b)\le2(a+b)+o(b)\), so both hold asymptotically {[}\hyperref[ref:4]{4}{]}. The asymptotic value of \(R(B_{\lceil\alpha n\rceil},B_n)\) is known for every fixed \(0<\alpha\le1\) {[}\hyperref[ref:23]{23}{]}. We have found neither a proof nor a counterexample for either of them.
+
+At \(N=2(a+b)\), Ardila {[}\hyperref[ref:6]{6}, eq. (3){]} related the square of the Seidel matrix to the degrees at the endpoints of each edge. We put the degrees and \(b-a\) on the diagonal. Theorem 1 combines both restrictions into one inequality for each off-diagonal entry for arbitrary \(N\). Special cases of this matrix occur in {[}\hyperref[ref:18]{18}, \hyperref[ref:19]{19}, \hyperref[ref:36]{36}, \hyperref[ref:42]{42}, \hyperref[ref:43]{43}{]}.
+
+Equality throughout gives the perfect colorings of Theorem 2. These are the graphs with regular neighborhoods of Godsil and McKay {[}\hyperref[ref:9]{9}{]}, also called \(\Gamma\Delta\)-regular graphs {[}\hyperref[ref:11]{11}, \hyperref[ref:12]{12}{]}, with the two constants prescribed. Van Dam and Haemers {[}\hyperref[ref:10]{10}, p. 294{]} discussed the difficulty of describing this class algebraically. Here we express equality by one matrix equation.
+
+Commuting \(T\) with \(T^2\) gives a short proof of the size classification (Theorem 3), building on {[}\hyperref[ref:9]{9}, \hyperref[ref:11]{11}, \hyperref[ref:45]{45}{]}. Theorem 4 gives a formula for the excess \(c=N-2(a+b)\). Theorem 5 expresses Conjecture 2 as a bound on the excess of perfect colorings. Theorem 6 shows the limits of three classical parameter tests. Realizing graphs in this family for infinitely many distinct values of \(c\) would disprove both conjectures.
+
+Theorem 7 deals with all colorings close to the maximum, perfect or not. Nikiforov, Rousseau and Schelp proved that those on \((4-\varepsilon)n\) points with no monochromatic \(B_n\) are quasirandom as \(\varepsilon\) tends to zero {[}\hyperref[ref:25]{25}{]}. Conlon, Fox and Wigderson proved it in the diagonal case for books with base \(K_k\), \(k\ge2\) {[}\hyperref[ref:26]{26}{]}, and with two different sizes for \(k\) sufficiently large depending on the density {[}\hyperref[ref:27]{27}{]}. Theorem 7 gives the size of the error, with explicit constants, when \(b-a\) is at most of the order of that error.
+
+Section 9 derives an energy identity for arbitrary colorings (Theorem 8). In balanced colorings avoiding both books, it constrains the sizes of the connected components of the positive-deficit graph (Theorem 9). When there are two halves, Theorem 10 relates the spectra of the two principal blocks and of their Laplacians under a rank assumption. Previous work on conference matrices {[}\hyperref[ref:34]{34}{]} and strongly regular graphs {[}\hyperref[ref:35]{35}{]} motivates this question.
+
+The matrix was found while studying 65 colorings obtained in {[}\hyperref[ref:20]{20}{]} with S1N, an optimization system created by the author. The proofs below are independent of the search method.
+
+\seccion{2. The matrix}\label{the-matrix}
+
+Let \(1\le a\le b\) be integers and \(d=b-a\). In a coloring of \(K_N\), let \(S\) be the matrix with \(S_{xx}=0\) and, for \(x\ne z\), \(S_{xz}=1\) if the edge \(xz\) is red and \(S_{xz}=-1\) if it is blue. Let \(y_x=\sum_zS_{xz}\), the number of red edges minus the number of blue edges at \(x\). Define \[T=S+\mathrm{diag}(y)+d\,I,\qquad\delta_x=T_{xx}=y_x+d,\qquad c=N-2(a+b).\tag{1}\]
+
+Up to sign, \(S\) is the Seidel matrix and \(S+\mathrm{diag}(y)\) its signless Laplacian {[}\hyperref[ref:13]{13}{]}. The term \(dI\) adjusts for the two books. The matrix occurs for \(d=4\) and \(c=1\) in {[}\hyperref[ref:18]{18}, \hyperref[ref:19]{19}{]}, and for \(d=6,7\) and \(c=1\) as a block of Hamilton\textquotesingle s bordered matrices {[}\hyperref[ref:42]{42}, \hyperref[ref:43]{43}{]}.
+
+The rows of \(T\) sum to \[\sum_zT_{xz}=2\delta_x-d.\tag{2}\]
+
+Conversely, every symmetric integer matrix with off-diagonal entries \(\pm1\) and row sums (2) comes from a unique coloring. The number \(c\) will be called the \textbf{excess}. If a coloring of \(N\) points avoids both books, then \(R(B_a,B_b)\ge2(a+b)+c+1\).
+
+\textbf{Pages and deficit.} The pages of an edge are the triangles of its color that contain it. Their number is \(p_{xz}\). The deficit of the edge is \[u_{xz}=\begin{cases}a-1-p_{xz}&\text{if }xz\text{ is red},\\b-1-p_{xz}&\text{if }xz\text{ is blue}.\end{cases}\tag{3}\]
+
+The coloring avoids both books exactly when \(u_{xz}\ge0\) for every edge.
+
+\seccion{3. The criterion}\label{the-criterion}
+
+\begin{auxresult}{1}\phantomsection\label{thm:1}
+In every coloring of \(K_N\) and for all \(x\ne z\), \[(T^2)_{xz}=-c-4u_{xz}.\tag{4}\] Therefore, the coloring avoids the red book \(B_a\) and the blue book \(B_b\) if and only if \((T^2)_{xz}\le2(a+b)-N\) for all \(x\ne z\).
+\end{auxresult}
+
+\emph{Proof.} Let \(\varepsilon=S_{xz}\). A third point \(w\) forms with the edge a triangle of its color when \(S_{xw}=S_{zw}=\varepsilon\), and this is counted by \(\frac14(1+\varepsilon S_{xw})(1+\varepsilon S_{zw})\). Summing over \(w\ne x,z\) we obtain \[4p_{xz}=N-4+\varepsilon(y_x+y_z)+(S^2)_{xz}.\tag{5}\]
+
+Equation (5) occurs with the opposite sign convention in {[}\hyperref[ref:28]{28}, Lemma 7{]} and {[}\hyperref[ref:6]{6}, eq. (2){]}. It is Goodman\textquotesingle s count {[}\hyperref[ref:7]{7}{]} applied edge by edge.
+
+On the other hand, \((T^2)_{xz}=(S^2)_{xz}+\varepsilon(\delta_x+\delta_z)\), and \(\delta_x+\delta_z=y_x+y_z+2d\). With (5) this gives \((T^2)_{xz}=4p_{xz}-N+4+2\varepsilon d\). If the edge is red, \(p_{xz}=a-1-u_{xz}\) and \(4(a-1)+4+2d=2(a+b)\). If it is blue, \(p_{xz}=b-1-u_{xz}\) and \(4(b-1)+4-2d=2(a+b)\). In both cases (4) results. \(\square\)
+
+Since \((T^2)_{xx}=N-1+\delta_x^2\), equality (4) can also be written in matrix form. If \(J\) is the all-ones matrix and \(U\) the matrix of deficits, with zero diagonal, \[T^2=\mathrm{diag}(N-1+c+\delta_x^2)-c\,J-4U.\tag{6}\]
+
+To recognize (6) in Hamilton {[}\hyperref[ref:42]{42}, \hyperref[ref:43]{43}, §2, eqs. (2) and (3){]}, let \(k_x\) be the red degree. In {[}\hyperref[ref:42]{42}{]}, \(N=49\), \(d=6\) and the diagonal of the block is \(4-2(23-k_x)=y_x+6\). In {[}\hyperref[ref:43]{43}{]}, \(N=51\), \(d=7\) and the diagonal is \(5-2(24-k_x)=y_x+7\). The remaining entries are the signs of \(S\). The border of ones contributes \(J\) on squaring. Subtracting it gives \((T^2)_{xz}=-1-4u_{xz}\) for \(x\ne z\) in both cases.
+
+\seccion{4. Perfect colorings}\label{perfect-colorings}
+
+A coloring is \textbf{perfect} for \((a,b)\) if every edge has deficit zero. Each red edge lies in exactly \(a-1\) red triangles and each blue edge in exactly \(b-1\) blue ones.
+
+\begin{auxresult}{2}\phantomsection\label{thm:2}
+A coloring is perfect if and only if all off-diagonal entries of \(T^2\) are equal to \(2(a+b)-N\), that is, \[T^2=\mathrm{diag}(N-1+c+\delta_x^2)-c\,J.\tag{7}\]
+\end{auxresult}
+
+\emph{Proof.} This is (4) with \(u_{xz}=0\). \(\square\)
+
+\begin{auxresult}{3}\phantomsection\label{thm:3}
+A perfect coloring satisfies one of these three conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  it is regular.
+\item
+  it has \(N=2a+b\) or \(N=a+2b\) points, exactly two degrees, and all edges between the two classes of points are of the same color.
+\item
+  it has \(N=2(a+b)\) points, \(T^2=(N-1+t^2)\,I\) with \(t>0\), and \(\delta_x=\pm t\) with both signs occurring.
+\end{enumerate}
+
+In particular, every perfect coloring with more than \(2(a+b)\) points is regular, and its red graph is strongly regular.
+\end{auxresult}
+
+\emph{Proof.} By (7), the \((x,z)\) entry of the equality \(T\cdot T^2=T^2\cdot T\) is, for \(x\ne z\), \[T_{xz}(\delta_z^2-\delta_x^2)=2c(\delta_x-\delta_z),\] because row \(x\) of \(T\) sums to \(2\delta_x-d\). That is, \[(\delta_x-\delta_z)\big[T_{xz}(\delta_x+\delta_z)+2c\big]=0.\tag{8}\] If \(\delta_x\ne\delta_z\), then \(T_{xz}(\delta_x+\delta_z)=-2c\), and \(\delta_x+\delta_z=\pm2c\). Three distinct values of \(\delta\) would give three distinct sums, and only two are possible. Hence \(\delta\) takes at most two values.
+
+Suppose that it takes two. If \(c=0\), the two values are opposite and (7) gives case 3. If \(c\ne0\), the sum of the two values is the same for every pair of points in different classes, and therefore \(T_{xz}=\varepsilon\) is constant between the classes. Let \(x\), \(z\) be in different classes. Any other point \(w\) is in the class opposite to that of \(x\) or to that of \(z\), so \(T_{xw}=\varepsilon\) or \(T_{wz}=\varepsilon\), and in both cases \(T_{xw}T_{wz}=\varepsilon(T_{xw}+T_{wz})-1\). The equality also holds for \(w=x\) and \(w=z\). Summing over \(w\) and using (2), \[-c=\varepsilon\big(2(\delta_x+\delta_z)-2d\big)-N=-4c-2\varepsilon d-N.\] Then \(N+3c=-2\varepsilon d\). Since \(N=2(a+b)+c\), we get \(c=-b\) if \(\varepsilon=1\) and \(c=-a\) if \(\varepsilon=-1\), which is case 2.
+
+If \(N>2(a+b)\), only case 1 remains. With a single color we would have \(N=a+1\) or \(N=b+1\), less than \(2(a+b)\). Therefore both colors occur. Two points joined by a red edge have \(\lambda=a-1\) common red neighbors. Two points joined by a blue one have \(\mu=b+1+2k-N\), where \(k\) is the red degree. \(\square\)
+
+\textbf{Relation to the classical classification.} Debroey and De Clerck {[}\hyperref[ref:11]{11}, pp. 7--8{]} record the results of Godsil and McKay {[}\hyperref[ref:9]{9}{]}, including the cases of a disconnected graph or complement. In the irregular case with both colors connected there are two degrees and \(\lambda+\bar\lambda=N/2-2\) {[}\hyperref[ref:45]{45}, eqs. (1) to (3){]}. With \(\lambda=a-1\) and \(\bar\lambda=b-1\) this gives \(N=2(a+b)\).
+
+If the red graph is disconnected and irregular, red degrees across components sum to \(N-b-1\) by counting common blue neighbors. Each component is regular, and there are exactly two since a third would force all degrees to agree. Write \(r<k\) for the degrees. Two nonadjacent vertices in the component of degree \(j\) have \(2j-r-k\) common red neighbors. For \(j=r\) this would be negative, so the lower-degree component is complete and \(r=a\) or \(r=0\). The other component has \(k+b\) vertices. Counting paths of length two to nonneighbors gives \(k(k-a)=(b-1)(k-r)\). Thus \(k=b-1\) if \(r=a\), and \(k=a+b-1\) if \(r=0\). Both cases give \(N=a+2b\). Interchanging colors yields \(2a+b\). Figure 1 illustrates the classification for \(a=b=1\).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[redarc/.style={draw=RedEdge,line width=1.15pt},bluearc/.style={draw=BlueEdge,dash pattern=on 3pt off 2pt,line width=0.95pt},point/.style={draw=Ink,fill=white,circle,minimum size=16pt,inner sep=0pt,font=\small}]
+\begin{scope}[xshift=-50mm]
+\foreach \i/\d in {0/0,1/2,2/0}{\coordinate (a\i) at ({90-\i*120}:1.5);}
+\draw[bluearc] (a0)--(a2);\draw[redarc] (a0)--(a1)--(a2);
+\foreach \i/\d in {0/0,1/2,2/0}{\node[point] at (a\i) {$\d$};}
+\node at (0,-2.05) {$N=2a+b$};
+\end{scope}
+\begin{scope}
+\foreach \i in {0,...,3}{\coordinate (a\i) at ({135-\i*90}:1.5);}
+\draw[bluearc] (a2)--(a0)--(a3)--(a1);\draw[redarc] (a0)--(a1)--(a2)--(a3);
+\foreach \i/\d in {0/-1,1/1,2/1,3/-1}{\node[point] at (a\i) {$\d$};}
+\node at (0,-2.05) {$N=2(a+b)$};
+\end{scope}
+\begin{scope}[xshift=50mm]
+\foreach \i in {0,...,4}{\coordinate (a\i) at ({90-\i*72}:1.5);}
+\draw[bluearc] (a0)--(a2)--(a4)--(a1)--(a3)--cycle;
+\draw[redarc] (a0)--(a1)--(a2)--(a3)--(a4)--cycle;
+\foreach \i in {0,...,4}{\node[point] at (a\i) {$0$};}
+\node at (0,-2.05) {$N=5$ \, regular};
+\end{scope}
+\end{tikzpicture}\par\smallskip
+\raggedright\small\textbf{Figure 1.} Three perfect colorings for $a=b=1$. Each vertex is labeled by $\delta_x$. Red edges are solid and blue edges are dashed. The example with four vertices has $T^2=4I$.
+\end{minipage}
+\end{center}
+
+\seccion{5. The balance and almost perfect colorings}\label{the-balance-and-almost-perfect-colorings}
+
+Summing all the entries of (6) we obtain, for every coloring with \(N\ge1\), \[N\big(d^2-3(c-1)(N-1)\big)=\sum_x(3\delta_x-2d)^2+24\sum_{x<z}u_{xz}.\tag{9}\]
+
+This is Ardila\textquotesingle s identity {[}\hyperref[ref:5]{5}, Theorem 1(1){]} written in terms of \(\delta\). For colorings avoiding both books it also appears in {[}\hyperref[ref:44]{44}, eq. (1){]}, with \(3y_x+d=3\delta_x-2d\). From it follow the classical bound \(3(c-1)(N-1)\le d^2\) for the colorings that avoid both books {[}\hyperref[ref:1]{1}, \hyperref[ref:8]{8}{]} and, with \(c=1\) and \(d\le3\), the fact that all of them are perfect {[}\hyperref[ref:5]{5}, Theorem 1{]}.
+
+At the level \(c=0\), where the 65 colorings of {[}\hyperref[ref:20]{20}{]} lie, (9) measures how far they are from perfection. The mean deficit per edge satisfies \[\frac{2}{N(N-1)}\sum_{x<z}u_{xz}\ \le\ \frac14+\frac{d^2}{12(N-1)}.\tag{10}\]
+
+If \(d\) is small compared with \(\sqrt N\), a coloring of \(2(a+b)\) points that avoids both books lacks, on average, at most \(\frac14+o(1)\) pages per edge.
+
+\seccion{6. The excess and the two conjectures}\label{the-excess-and-the-two-conjectures}
+
+\begin{auxresult}{4}\phantomsection\label{thm:4}
+Consider a perfect coloring with excess \(c\ge1\). Then \(\delta_x=t\) is constant and \[(c-1)(N-1)=t^2-(2t-d)^2.\tag{11}\] In particular, \((c-1)(N-1)\le t^2\), with equality if and only if \(d=2t\).
+\end{auxresult}
+
+\emph{Proof.} By Theorem 3 the coloring is regular. The all-ones vector is an eigenvector of \(T\) with eigenvalue \(2t-d\). Applying (7) to it we obtain \((2t-d)^2=N-1+c+t^2-cN\). \(\square\)
+
+Formula (11) is also the regular, deficit-free case of (9). If \(\theta\ge0>\tau\) are the two restricted eigenvalues of the red graph, then \(\theta+\tau=-(1+t)\) and \[c-1=(2\theta+1)(2|\tau|-1)-N.\tag{12}\]
+
+This follows from (7) and the identities in {[}\hyperref[ref:14]{14}, §1.1{]}.
+
+\textbf{The case \(c=1\).} Formula (11) gives \(t=d\) or \(t=d/3\). These are Ardila\textquotesingle s two classes for strongly regular graphs. With them Ardila proved that, for each \(d\ne3\) with \(d\ge1\), there are finitely many {[}\hyperref[ref:6]{6}, Theorem 2{]}. Theorem 3 removes the regularity hypothesis. Explicitly, a perfect coloring with \(c=1\) and \(d\notin\{0,3\}\) satisfies \(N\le\big(d(d^2+1)\big)^2\).
+
+\begin{auxresult}{5}\phantomsection\label{thm:5}
+Conjecture 2 is true if and only if there exists a constant that bounds from above the excess \(N-2(a+b)\) of all perfect colorings, for all \(1\le a\le b\).
+\end{auxresult}
+
+\emph{Proof.} We start from the correspondence of Faudree, Rousseau and Sheehan {[}\hyperref[ref:2]{2}, pp. 221--222{]}. Consider a nontrivial strongly regular graph \((N,k,\lambda,\mu)\). Painting its edges red gives a perfect coloring for \(a=\lambda+1\) and \(b=N-1-2k+\mu\). If \(a>b\), the colors are interchanged and the excess does not change. A direct computation gives \[2(s+q)-N=c-2.\tag{13}\] If the excess is bounded from above, Conjecture 2 is true. Conversely, a perfect coloring with \(c\ge1\) comes, by Theorem 3, from a strongly regular graph, and those with \(c\le0\) already satisfy the bound. \(\square\)
+
+Conjecture 1 is equivalent to a uniform upper bound for the excess of all colorings that avoid both books. Conjecture 2 is equivalent to that same bound restricted to perfect colorings.
+
+\textbf{Examples.} Brouwer\textquotesingle s tables {[}\hyperref[ref:15]{15}{]} list graphs with parameters \((243,110,37,60)\) and \((253,112,36,60)\), both with excess 3. The entry of order 676 in Table 1 is marked undecided there.
+
+\seccion{7. Parameters with unbounded excess}\label{parameters-with-unbounded-excess}
+
+The equality \(d=2t\) of Theorem 4 attains the bound \((c-1)(N-1)\le t^2\). In that case the rows of \(T\) sum to zero. The graph on 243 points is of this type, with \(t=22\) and \(d=44\).
+
+Let \(c\ge2\). Define two sequences of integers with \((v_0,w_0)=(1,1)\), \((v_1,w_1)=(4c-3,\,4c-1)\) and the same recurrence \[x_{n+1}=(4c-2)\,x_n-x_{n-1}.\tag{14}\]
+
+One can generate both sequences by iterating the following transformation from \((1,1)\). \[v'=(2c-1)v+2(c-1)w,\qquad w'=2cv+(2c-1)w.\] Its matrix has determinant 1 and trace \(4c-2\), so both coordinates satisfy (14). The first iterate gives the stated initial pair. Both coordinates stay odd and strictly increase. Expanding the squares shows that the transformation preserves \(cv^2-(c-1)w^2\). Consequently \[c\,v_n^2-(c-1)\,w_n^2=1.\tag{15}\]
+
+\begin{result}{6}{Parameters for every excess}\phantomsection\label{thm:6}
+Let \(c\ge2\) and \(n\ge1\) be integers, with \((c,n)\ne(2,1)\). Let \(v=v_n\), \(w=w_n\), \(t=(c-1)w\) and \[N=c\,v^2,\qquad k=\frac{N-1-t}2,\qquad\mu=\frac{N-c}4,\qquad\lambda=\mu-t-1.\tag{16}\] These parameters satisfy \(k(k-\lambda-1)=(N-k-1)\mu\), have integer eigenvalues with integer multiplicities, and satisfy the two Krein conditions and the absolute bound. To them correspond \(a=\mu-t\), \(b=\mu+t\) and excess exactly \(c\). For each fixed \(c\), the orders \(N\) grow without bound as \(n\) increases.
+
+A strongly regular graph with these parameters exists if and only if there exists a symmetric matrix \(T\), with \(t\) on the diagonal, \(\pm1\) off it, zero row sums and \[T^2=c\,(N\,I-J).\tag{17}\]
+\end{result}
+
+\emph{Proof.} Let \(z=cv\). From (15), \(N-1=(c-1)w^2\), \(z^2=cN\) and \(z^2-t^2=N+c-1\). The numbers (16) are integers because \(v\) and \(w\) are odd. We have \(\mu=\frac{(c-1)(w^2-1)}4,\qquad k=\frac{(c-1)w(w-1)}2,\qquad k-\mu=\frac{(c-1)(w-1)^2}4.\) Since \(w\ge7\), we have \(\mu-t>0\), hence \(\lambda\ge0\) and \(0<\mu<k<N-1\). The identities \(k-\lambda-1=(c-1)(w+1)^2/4\) and \(N-k-1=(c-1)w(w+1)/2\) give \(k(k-\lambda-1)=(N-k-1)\mu\). The formal eigenvalues are \[\theta=\frac{z-t-1}2,\qquad\tau=-\frac{z+t+1}2\tag{18}\] which are integers because \(z-t\equiv c-(c-1)\pmod2\). Indeed, \(\theta+\tau=-1-t=\lambda-\mu\) and \(\theta\tau=\mu-k\). Their multiplicities are \(f=\frac12(v(z+t)-1)\) and \(g=\frac12(v(z-t)-1)\), which are integers with \(f+g=N-1\) and \(k+f\theta+g\tau=0\). Moreover, \(2(a+b)=4\mu=N-c\) and \(d=2t\). By (2), the rows of \(T\) sum to zero. The diagonal of (7) equals \(N-1+t^2=z^2-c=c(N-1)\), and with this (7) is (17). Conversely, a matrix as in the statement defines a coloring with \(y_x=-t\), and (17) is (7) for these \(a\) and \(b\).
+
+\emph{Krein conditions.} They are \((\theta+1)(k+\theta+2\theta\tau)\le(k+\theta)(\tau+1)^2\) and the one obtained by interchanging \(\theta\) and \(\tau\). From \(k+2\theta\tau=(c-1)(w-1)/2\) we get \(k+\theta+2\theta\tau=(z-c)/2\) and \(k+\tau+2\theta\tau=-(z+c)/2\). With (15) and (18), the right-hand side minus the left-hand side is, in each of them, \[\tfrac18\,c^2v(v-1)\,(4f-v^2-3)\qquad\text{and}\qquad\tfrac18\,c^2v(v+1)\,(4g-v^2-3).\tag{19}\] Since \(f>g\), it suffices to see that \(4g-v^2-3\ge0\). We have \(4g-v^2-3=v\,(2(z-t)-v)-5\). From \(z^2-t^2>cv^2\) and \(z+t<2cv\) we get \(z-t>\frac v2\). Then \(2(z-t)-v\) is a positive integer and \(4g-v^2-3\ge v-5\), which is positive because \(v\ge9\) in all the cases of the statement.
+
+\emph{Absolute bound.} It is \(N\le\frac12g(g+3)\). Since \(f>g\), it suffices to consider \(g\). By the above, \(4g\ge v^2+v-2\). Moreover, \(v\ge4c-3\), that is, \(N=cv^2\le\frac14v^2(v+3)\). It then suffices that \((v^2+v-2)(v^2+v+10)\ge8v^2(v+3)\), that is, \(v^4-6v^3-15v^2+8v-20\ge0\), which holds for \(v\ge9\) since \(v^2-6v-15\ge12\). \(\square\)
+
+With \(c=2\) and \(n=1\) we get the parameters \((50,21,4,12)\), which the absolute bound rules out. Table 1 gives the first cases.
+
+{\def\LTcaptype{none} % do not increment counter
+\small\renewcommand{\arraystretch}{1.12}\begin{longtable}{@{}rrrrrrrrl@{}}
+\toprule\noalign{}
+\(c\) & \(n\) & \(N\) & \(k\) & \(\lambda\) & \(\mu\) & \(a\) & \(b\) & Graph \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 1 & 243 & 110 & 37 & 60 & 38 & 82 & exists {[}\hyperref[ref:15]{15}{]} \\
+4 & 1 & 676 & 315 & 122 & 168 & 123 & 213 & open {[}\hyperref[ref:15]{15}{]} \\
+5 & 1 & 1,445 & 684 & 283 & 360 & 284 & 436 & we do not know \\
+2 & 2 & 1,682 & 820 & 378 & 420 & 379 & 461 & we do not know \\
+6 & 1 & 2,646 & 1,265 & 544 & 660 & 545 & 775 & we do not know \\
+\end{longtable}
+}
+
+\small\textbf{Table 1.} First parameter sets of Theorem 6, ordered by \(N\).\par\normalsize
+
+\textbf{Consequence.} The integrality conditions, the Krein conditions and the absolute bound do not imply Conjecture 2, because they admit parameters with any excess. With \(c=1\) and \(t=0\), equation (17) is that of the conference graphs, such as the Paley graphs. If there were graphs with the parameters (16) for infinitely many values of \(c\), Conjecture 2 and, with it, Conjecture 1 would be false. If the conjectures are true, only finitely many values of \(c\) can have graphs, and the three conditions considered are not enough to explain it. Plummer studied another family of parameters, also obtained from a Pell equation, that satisfies those conditions, and proved that it has no graphs {[}\hyperref[ref:16]{16}, Theorem 1.4{]}.
+
+\textbf{Two further tests.} We applied Plummer\textquotesingle s inequality {[}\hyperref[ref:16]{16}, Theorem 1.1{]} in exact arithmetic for \(2\le c\le120\), \(1\le n\le6\), excluding \((2,1)\). For each of the 713 cases the accompanying program tests the two eigenspaces at five boundary rays delimiting the regions of constant signs. None is ruled out. This computation is finite.
+
+For Kovaľ\textquotesingle s congruence {[}\hyperref[ref:24]{24}, Corollary 4.1{]}, the argument applies to the whole family. For \(\rho\) equal to \(\theta\) or \(\tau\), we have \(k-\rho=z(v\mp1)/2\) and \(N=zv\). Since \(v\) is odd, \(\gcd(v,(v\mp1)/2)=1\), so \(\gcd(N,k-\rho)=z\) and the level \(\ell\) equals \(N\). If \(c\) is even, so is \(\ell\), and the corollary does not apply. For odd \(c\) the two multiplicities \(m=(c-1)w(w\pm v)/2\) are even and, for \(c\equiv1\pmod4\), divisible by four. Since \(N\equiv c\pmod4\), the choice \(\Delta=N^{m/2}\) satisfies \(\Delta\equiv(-1)^{m/2}\pmod4\), and every prime divisor of \(\Delta\) divides \(\ell\). Thus this congruence does not exclude these parameters. The full criterion in {[}\hyperref[ref:24]{24}, Theorem 3.1{]} remains to be investigated. For \(n=1\), \(c\) has order \(N^{1/3}\), consistent with the asymptotic bound in {[}\hyperref[ref:4]{4}{]}.
+
+\seccion{8. Quantitative quasirandomness bounds}\label{quantitative-quasirandomness-bounds}
+
+By Theorem 1, in a coloring of \(N\ge2(a+b)\) points that avoids both books, two distinct rows of \(T\) have negative or zero inner product. That condition, together with the control of \(d\) in the following theorem, forces the eigenvalues to be small. The same holds, with a measured loss, if \(N\) is \(s\) points short of that level.
+
+\begin{result}{7}{Three quantitative bounds}\phantomsection\label{thm:7}
+Let \(s\ge0\) be an integer and \(N\ge2\), with \(N\ge2(a+b)-s\), \(s\le N\) and \(d^2\le(s+1)N\). Let \(M=(s+1)N\). Every coloring of \(K_N\) that avoids the red book \(B_a\) and the blue book \(B_b\) satisfies the following three bounds.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\delta_x^2\le6\,M\) at every point \(x\).
+\item
+  \(|Tv|^2\le14\,M\,|v|^2\) for every real vector \(v\).
+\item
+  between two disjoint sets \(X\) and \(Y\), the number of red edges and the number of blue edges differ by at most \(\sqrt{7\,M\,|X||Y|}\).
+\end{enumerate}
+\end{result}
+
+\emph{Proof.} By Theorem 1, \((T^2)_{xz}\le s\) if \(x\ne z\). Let \(D_x=(T^2)_{xx}=N-1+\delta_x^2\). The proof does not use \(a\le b\): it is also valid with \(d\) negative.
+
+\emph{First step. Almost obtuse rows.} For every real vector \(v\), \[|Tv|^2\le2\sum_xD_xv_x^2+2s\Big(\sum_x|v_x|\Big)^2.\tag{20}\] Indeed, let \(w_x=|v_x|\). If \(x\ne z\), the numbers \(s-(T^2)_{xz}\) and \(v_xv_z+w_xw_z\) are nonnegative, and therefore \((T^2)_{xz}(v_xv_z+w_xw_z)\le s(v_xv_z+w_xw_z)\le2s\,w_xw_z\). Summing over the pairs of distinct points and adding the diagonal terms, which equal \(2D_xv_x^2\), the left-hand side is \(|Tv|^2+|Tw|^2\), and \(|Tw|^2\ge0\). If \(v\ge0\), one can sum \((T^2)_{xz}v_xv_z\le s\,v_xv_z\) directly, and (20) holds without the two factors 2.
+
+For \(s=0\), the same factor 2 appears in the Perron--Frobenius argument with which Naszódi and Polyanskii prove Rankin\textquotesingle s theorem on vectors forming non-acute angles {[}\hyperref[ref:33]{33}, Theorem 6{]}.
+
+\emph{Second step. The degrees, one by one.} Let \(x\) be a point. When the two colors and the roles of \(a\) and \(b\) are interchanged, the signs of \(T\), \(d\) and \(y_x\) change, and the hypotheses are preserved. We may therefore assume \(y=y_x\ge0\). Let \(n=N-1\), \(t=\delta_x=y+d\) and \(k=\frac12(n+y)\), the number of red neighbors of \(x\). Let \(\sigma\) be the vector with \(\sigma_z=S_{zx}\), and let \(\omega\) be the vector that equals 1 off \(x\) and 0 at \(x\). Thus \(\omega_z=|\sigma_z|\). Column \(x\) of \(T\) is \(\sigma\) plus \(t\) in position \(x\). With this and with (2), \[(T\sigma)_z=(T^2)_{zx}-S_{zx}\,t,\qquad(T\omega)_z=2\delta_z-d-S_{zx}\qquad(z\ne x)\tag{21}\] and moreover \((T\sigma)_x=n\) and \((T\omega)_x=y\). The computation of the first step, carried out with \(\sigma\) and \(\omega\), gives \(|T\sigma|^2+|T\omega|^2\le2\sum_{z\ne x}D_z+s\,(y^2+n^2-2n)\), because the sum of \(\sigma_z\sigma_w+\omega_z\omega_w\) over the pairs of distinct points is \(y^2+n^2-2n\). By (21), \(|T\omega|^2=y^2+\sum_{z\ne x}(2\delta_z-d-S_{zx})^2\). For every pair of numbers, \(2\delta^2-(2\delta-g)^2\le g^2\). With \(g=d+S_{zx}\) and \(\sum_{z\ne x}(d+S_{zx})^2=nd^2+2dy+n\) we get \(|T\sigma|^2\le n^2+n(M-3s)+Nd^2+sy^2-(y-d)^2\). If \(t\ge s\), each red neighbor \(z\) of \(x\) has \((T\sigma)_z\le s-t\le0\), by (21), and then \(|T\sigma|^2\ge n^2+k(t-s)^2\). Since \(0\le y\le n\), we have \(sy^2\le yM\), and there results \[k\,(t-s)^2\le n(M-3s)+Nd^2+s\,y^2-(y-d)^2\le2kM+Nd^2\qquad(t\ge s).\tag{22}\]
+
+From (22) it follows that \(t^2\le6M\). If \(t<0\), then \(|t|\le|d|\) and \(t^2\le M\). If \(0\le t<s\), then \(t^2<s^2\le M\). If \(y^2\le2M\), then \(t^2\le2y^2+2d^2\le6M\). There remains the case \(t\ge s\) and \(y^2>2M\). Let \(\eta=(y-1)/N\), with \(0<\eta<1\). Then \(2k=N(1+\eta)\) and, by (22) and \(d^2\le M\), \((t-s)^2\le\big(2+\frac2{1+\eta}\big)M\). Moreover, \(y^2>2(s+1)N\ge(s+1)^2\), hence \(y\ge s+1\) and \((s+1)(y-1)\ge sy\). Squaring, \((s+1)^2(y-1)^2\ge s^2y^2\ge2(s+1)Ns^2\), that is, \(s^2\le\frac12\eta^2M\). Since \(10\,t^2\le35\,s^2+14\,(t-s)^2\), we get \(t^2\le\big(\frac74\eta^2+\frac{14}5+\frac{14}{5(1+\eta)}\big)M\le6M\), because the expression in parentheses is a convex function of \(\eta\) that equals \(5.6\) at \(\eta=0\) and \(5.95\) at \(\eta=1\).
+
+\emph{Third step.} Part 1 is the second step. Part 2 follows from (20), part 1 and \((\sum|v_x|)^2\le N|v|^2\), because \(2(N+6M)+2sN=14M\). For part 3, let \(\chi_X\) and \(\chi_Y\) be the vectors that equal 1 on the set and 0 off it. The required difference is \(\chi_X\cdot T\chi_Y\). Its square is at most \(|X|\,|T\chi_Y|^2\), and the first step, with \(\chi_Y\ge0\), gives \(|T\chi_Y|^2\le(N+6M)|Y|+s|Y|^2\le7\,M\,|Y|\). \(\square\)
+
+\textbf{Sharp order in parts 2 and 3.} At \(s=0\) each coordinate vector \(e_x\) satisfies \(|Te_x|^2=N-1+\delta_x^2\ge N-1\). For a cut, let \(X=\{x\}\) and take \(Y\) to be the neighbors of \(x\) in its majority color. The discrepancy is \(|Y|\ge (N-1)/2\), so its ratio to the bound in part 3 is at least \(\sqrt{(N-1)/(14N)}\). Arbitrarily large examples avoiding both books with \(s=0\) are given by {[}\hyperref[ref:28]{28}, Theorem 2{]} for \(a=n-1\), \(b=n\), \(N=2q\) and \(q=2n-1\) a prime power congruent to 1 modulo 4. The same examples work with a bounded loss for \(1\le s\le13\).
+
+For two large sets we give an explicit construction. Let \(q\) be odd and the order of an affine plane, for example a power of an odd prime, and let \(r\) be an even number with \(2\le r\le q-1\). Signs are distributed among the \(q+1\) directions of the plane, with sum \(r\), and the matrix \(A\) of its \(q^2\) points is defined as follows. We put \(A_{xx}=0\) and \(A_{xz}\) is the sign of the direction of the line \(xz\). Since two lines with different directions meet in one point, \[A^2=(q^2-r^2)\,I+(r^2-1)\,J-2r\,A.\tag{23}\] Take two copies of the plane. In the resulting coloring of \(N=2q^2\) points, \(S\) has the block \(A\) on each copy and the block \(I-A\) between the two. In it \(y_x=1\) at every point and, with \(a=b\), we have \(T=S+I\). By (23), the off-diagonal entries of \(T^2\) equal \(2(r^2-1)\pm4r\) within a copy, \(-2(r^2-1)\pm4r\) between the two and \(4-2q^2\) between a point and its copy. The largest is \(s_r=2(r^2+2r-1)\le N\). First set \(s=s_r\). By Theorem 1, the coloring avoids both books \(B_a\) with \(a=b=\frac14(N+s)\), and \(N=2(a+b)-s\). Between the two copies there are \(q^2(r(q-1)-1)\) more blue edges than red ones. The bound of part 3 is there \(\sqrt{7(s+1)N}\,q^2\le\sqrt{28}\,(r+1)\,q^3\), and the quotient between the two quantities is at least \(1/(3\sqrt{28})>0.06\). With \(s\) proportional to \(N\), the same order is given by a random coloring of two halves, with one density within each half and another between the two, like the one that Conlon, Fox and Sudakov use for another purpose {[}\hyperref[ref:32]{32}, Section 4{]}.
+
+The exact levels \(s_r\) are \(14,46,94,\ldots,N-4\). For \textbf{each} integer \(14\le s\le N\) keep the coloring at the largest admissible \(r\) with \(s_r\le s\), using \(a=b=(N+s_r)/4\). Then \(N\ge2(a+b)-s\). If \(r<q-1\) we have \[s+1\le s_{r+2}+1\le4(s_r+1),\qquad 4(s_r+1)-(s_{r+2}+1)=6r^2+4r-19>0.\] For \(r=q-1\) use \(N+1\le4(N-3)\). The bound increases by a factor of at most two and the ratio is at least \(1/(6\sqrt{28})\). The operator norm is at least the cut discrepancy divided by \(\sqrt{|X||Y|}\). This family has arbitrarily large orders, since there are arbitrarily large odd primes. Thus both bounds have the correct order on this family. The best constants remain unknown.
+
+Part 1 has the sharp order when \(s\) is proportional to \(N\). In the Paley graph on \(q\) points, with \(a=\frac14(q-1)\) and \(b=a+j\) for \(1\le j\le2a+1\), we have \(y_x=0\), \(s=2j-1\) and \(\delta_x=j\), so that \(\delta_x^2=\frac{j}{2q}M\). We do not know whether it has the sharp order when \(s\) is small compared with \(N\). The hypothesis on \(d\) is necessary. If the red edges form the complete bipartite graph \(K_{m,m}\), with \(a=1\), \(b=m-1\) and \(s=0\), all the edges between the two halves are red and part 3 fails if \(m>14\).
+
+The formal appendix derives (23) from the incidence axioms of an affine plane and realizes the construction over finite fields of odd order.
+
+\textbf{Previous results.} Nikiforov, Rousseau and Schelp {[}\hyperref[ref:25]{25}{]} established qualitative quasirandomness in the diagonal case. Conlon, Fox and Wigderson studied books with base \(K_k\) for \(k\ge2\) in the diagonal case {[}\hyperref[ref:26]{26}{]} and for \(k\) sufficiently large in terms of density in the off-diagonal case {[}\hyperref[ref:27]{27}{]}. Chung, Graham and Wilson {[}\hyperref[ref:31]{31}{]} related the spectral and edge distribution conditions in the limit. Thomason {[}\hyperref[ref:29]{29}, Theorem 2.4{]} obtained quantitative estimates given a minimum degree and a bound on common neighbors for every pair. Here each edge constrains common neighbors only in its own color. Theorem 7 simultaneously bounds adjusted degrees, the norm of \(T\) and the color discrepancy on each cut for finite \(N\).
+
+\textbf{What it says about the solutions.} With \(d\) fixed, in a coloring of \(2(a+b)\) points that avoids both books, the difference between the red and the blue edges going from \(X\) to \(Y\) is small compared with \(|X||Y|\) as soon as \(|X||Y|/N\) is large. Its largest eigenvalue, in absolute value, is of the smallest possible order. In the 65 colorings of {[}\hyperref[ref:20]{20}{]}, the largest eigenvalue of \(T\) is between \(1.06\sqrt N\) and \(1.30\sqrt N\).
+
+\seccion{9. The deficit as a network of springs}\label{the-deficit-as-a-network-of-springs}
+
+Theorem 7 bounds the eigenvalues of \(T\) from above. At the level \(N=2(a+b)\), when all rows of \(T\) sum to \(1\) or all sum to \(-1\), one can also say what happens near zero, and the answer depends only on the edges with deficit.
+
+\begin{auxresult}{8}\phantomsection\label{thm:8}
+Let \(r_x=\sum_z(T^2)_{xz}\). In every coloring of \(K_N\) and for every real vector \(v\), \[|Tv|^2=\sum_xr_x\,v_x^2+\sum_{x<z}(c+4u_{xz})(v_x-v_z)^2.\tag{24}\]
+\end{auxresult}
+
+\emph{Proof.} We have \(|Tv|^2=\sum_{x,z}(T^2)_{xz}v_xv_z\). Write \(2v_xv_z=v_x^2+v_z^2-(v_x-v_z)^2\) and use (4). \(\square\)
+
+Writing a quadratic form as squared differences and a diagonal term is classical {[}\hyperref[ref:38]{38}, eq. (2){]}. Here we apply this identity to (4).
+
+A coloring is \textbf{balanced} if \(N=2(a+b)\) and all rows of \(T\) sum to the same number \(\rho\), equal to \(1\) or to \(-1\). By (2), the red graph is then regular, \(\delta_x=\frac12(d+\rho)\) and \(d\) is odd. Since \(N\) is even, \(y_x\) is odd, and therefore \(\delta_x=y_x+d\) is even. If \(b=a+1\), this forces \(\rho=-1\) and \(\delta_x=0\), so that \(T=S\).
+
+Let \(L\) be the Laplacian matrix of the deficits: \(L_{xz}=-u_{xz}\) if \(x\ne z\), and its rows sum to zero. In a balanced coloring \(c=0\) and \(r_x=\rho^2=1\), and (24) becomes \[|Tv|^2=|v|^2+4\sum_{x<z}u_{xz}(v_x-v_z)^2,\qquad\text{that is,}\qquad T^2=I+4L.\tag{25}\]
+
+For \(b=a+1\), (25) follows from {[}\hyperref[ref:28]{28}, Lemma 7{]} and agrees with Ursin\textquotesingle s regular defect certificate {[}\hyperref[ref:36]{36}, Lemma 2.1{]}. In his notation \(k=a\), \(N=4k+2\), and the deficit matrix \(F\) has row sums \(k\). Thus \(L=kI-F\) and \(S^2=(N-1)I-4F=I+4L\). The binary case also appears in the Station notebook {[}\hyperref[ref:39]{39}{]}. The argument above applies to every gap compatible with balance.
+
+The sum in (25) is the energy of a network of springs in which each edge joins its endpoints with a stiffness proportional to its deficit. If the coloring avoids both books, no deficit is negative and two consequences are obtained. The first is that \(T\) has no eigenvalues between \(-1\) and \(1\), endpoints excluded. The second is that \(|Tv|=|v|\) only when \(v\) is constant on each \textbf{piece}, where the pieces are the connected components of the graph of the edges with positive deficit. If the balanced coloring avoids both books, the number of pieces is, then, the sum of the multiplicities of \(1\) and of \(-1\) as eigenvalues of \(T\). Indeed, vectors constant on each piece form a space of dimension equal to the number of pieces. This space is the kernel of \(L\), which by (25) is the fixed space of \(T^2\). Since \(T\) is symmetric, this space is the direct sum of its eigenspaces for \(1\) and \(-1\).
+
+Let \(X\) be a set of points, \(\chi_X\) the vector that equals 1 on \(X\) and 0 off it, and \(z=T\chi_X\). Since the numbers \(z_x\) sum to \(\rho\,|X|\), (25) gives \[\sum_xz_x(z_x-\rho)=4\sum_{x\in X,\;w\notin X}u_{xw}.\tag{26}\]
+
+Only balance is used in (26). To identify unions of pieces with zero-deficit cuts we also use avoidance of both books, which ensures nonnegative deficits.
+
+\begin{result}{9}{Deficit components}\phantomsection\label{thm:9}
+Consider a balanced coloring that avoids both books and let \(X\) be a union of pieces. Then either \(|X|\) is even and \(T\chi_X=\rho\,\chi_X\), or \(|X|=a+b\), which is odd, and \(T\chi_X=\rho\,(\mathbf 1-\chi_X)\). Consequently, one of the following three conditions holds.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  there is a single piece.
+\item
+  there are several pieces, all with an even number of points.
+\item
+  there are exactly two pieces of equal odd order \(a+b\).
+\end{enumerate}
+
+If \(b=a+1\), condition 3 is possible only when \(a\) is even.
+\end{result}
+
+\emph{Proof.} Let \(z=T\chi_X\). Between \(X\) and its complement there is no deficit, and the right-hand side of (26) is zero. The \(z_x\) are integers and \(\rho=\pm1\), so no summand on the left is negative. Hence each \(z_x\) equals \(0\) or \(\rho\). Since \(\delta_x\) is even, \(z_x\) has the parity of \(|X|-1\) if \(x\in X\) and that of \(|X|\) if \(x\notin X\). If \(|X|\) is even, \(z\) equals \(\rho\) on \(X\) and \(0\) off it. If \(|X|\) is odd, \(z\) equals \(0\) on \(X\) and \(\rho\) off it. Summing, \(\rho\,|X|=\rho\,(N-|X|)\) and \(|X|=a+b\), which is odd because \(d\) is.
+
+If some piece has an odd number of points, it has \(a+b\). The others also sum to \(a+b\), which is odd. One of them is odd, has \(a+b\) points and is, therefore, the only one. This is condition 3.
+
+Finally, let \(b=a+1\) and let \(X\) be one of the two halves. Since \(\delta_x=0\) and \(z\) vanishes on \(X\), each point of \(X\) has within \(X\) as many red edges as blue ones, that is, \(a\) red ones. The product \(a\,|X|\) is twice the number of red edges of \(X\), and \(|X|\) is odd. Hence \(a\) is even. \(\square\)
+
+The last assertion is also deduced from the congruence for the determinant of a Seidel matrix {[}\hyperref[ref:40]{40}, Corollary 3.6{]}, and for two complementary circulant blocks of degree \(a\) it is in {[}\hyperref[ref:37]{37}, Introduction{]}.
+
+All three conditions occur. There are 1,270,080 colorings of 10 labeled points that avoid the red book \(B_2\) and the blue book \(B_3\), and 589,680 are balanced. In 362,880 the pieces have 5 and 5 points and in 226,800, 2 and 8. With \(a=4\) and \(b=5\) there are colorings of 18 points with a single piece. In the cases that we examined, the constructions of Chung and Wesley give two halves in {[}\hyperref[ref:28]{28}, Theorem 2{]} and even pieces in {[}\hyperref[ref:28]{28}, Theorems 3 and 5{]}. Of the 65 colorings of {[}\hyperref[ref:20]{20}{]}, four are balanced, on 258, 290, 322 and 434 points, and all four split into two halves.
+
+\begin{result}{10}{Symmetry between the halves}\phantomsection\label{thm:10}
+In condition 3 of Theorem 9, let \(P\) and \(R\) be the blocks of \(T\) on the two halves, \(Q\) the block between them and \(L_1\), \(L_2\) the blocks of \(L\). Then \[PQ=-QR,\qquad L_1Q=QL_2.\tag{27}\] If the rank of \(Q\) is at least \(a+b-2\), \(P\) and \(-R\) have the same eigenvalues, with their multiplicities, and so do \(L_1\) and \(L_2\). In that case \(b=a+1\).
+\end{result}
+
+\emph{Proof.} Between the halves there is no deficit, and the corresponding block of (25) is \(PQ+QR=0\). The other two are \(P^2+QQ^{\mathsf T}=I+4L_1\) and \(Q^{\mathsf T}Q+R^2=I+4L_2\). Since \(P^2Q=QR^2\), we get \(4L_1Q=Q\,(R^2+Q^{\mathsf T}Q-I)=4QL_2\). If \(Q\) is invertible, \(-R=Q^{-1}PQ\) and \(L_2=Q^{-1}L_1Q\).
+
+In general, \(P\) and \(R\) are symmetric and \(Q^{\mathsf T}P=-RQ^{\mathsf T}\). Therefore \(P\) preserves the kernel of \(Q^{\mathsf T}\) and its orthogonal complement, and \(R\) preserves the kernel of \(Q\) and its own. Between the two complements, \(Q\) is a bijection that carries \(-R\) to \(P\) and \(L_2\) to \(L_1\).
+
+The kernels remain. Let \(m=a+b\), \(h=m-\mathrm{rank}\,Q\) and \(\delta\) the common value of the \(\delta_x\), and let \(A\) and \(B\) be the restrictions of \(P\) to the kernel of \(Q^{\mathsf T}\) and of \(R\) to that of \(Q\), both of dimension \(h\). The matrices \(P\) and \(R\) have \(\delta\) on the diagonal and \(\pm1\) off it, so that their traces sum to \(2m\delta\) and those of their squares are equal to \(m(m-1+\delta^2)\). Subtracting the contribution of the complements leaves \(\mathrm{tr}\,A+\mathrm{tr}\,B=2m\delta\) and \(\mathrm{tr}\,A^2=\mathrm{tr}\,B^2\). By the Cauchy--Schwarz inequality, \[4m^2\delta^2\le2h\,(\mathrm{tr}\,A^2+\mathrm{tr}\,B^2)\le4hm(m-1+\delta^2),\qquad\text{that is,}\qquad h\ge\frac{m\delta^2}{m-1+\delta^2}.\] If \(b\ge a+3\), \(\delta\) is even and positive and \(m\ge5\). The right-hand side is at least \(4m/(m+3)>2\). Therefore, \(h\le2\) forces \(b=a+1\) and \(\delta=0\), and \(A\) and \(-B\) have the same trace and the same trace of the square. In dimension at most 2, those two numbers determine the eigenvalues. In dimension two apply \(\det A=((\mathrm{tr}\,A)^2-\mathrm{tr}(A^2))/2\). On the kernels, \(4L_1=A^2-I\) and \(4L_2=B^2-I\). \(\square\)
+
+If \(P\) and \(-R\) have the same eigenvalues, their traces coincide and \(\delta_x=0\). The symmetry can occur only when \(b=a+1\).
+
+The argument has antecedents in the lemma on two eigenvalues of Brouwer and Haemers {[}\hyperref[ref:41]{41}, Lemma 2.11.1{]}. For two complementary blocks of a symmetric conference matrix, the opposition of the eigenvalues is due to Haemers and Parsaei Majd, with no conditions on the rank {[}\hyperref[ref:34]{34}, Theorem 1{]}. De Caen related the characteristic polynomials of two complementary induced subgraphs of a strongly regular graph {[}\hyperref[ref:35]{35}{]}. The constructions of {[}\hyperref[ref:28]{28}, Theorem 2{]} and {[}\hyperref[ref:6]{6}, Lemma 1{]} already use a block and its opposite. Here the square is \(I+4L\). The formal proof constructs a common change of basis for the two pairs. Let \(X,Y\) be matrices whose columns are orthonormal bases of the kernels of \(Q^{\mathsf T}\) and \(Q\), respectively. If \(Z\) intertwines the restrictions of \(-R\) and \(P\) on the kernels, use \(W=Q+XZY^{\mathsf T}\). It acts by \(Q\) on the orthogonal complements and by the chosen isomorphism on the kernels.
+
+\textbf{Four-cycles.} A four-cycle \(x,y,w,z\) on four distinct vertices is \textbf{even} if it has an even number of blue edges and \textbf{odd} otherwise. Let \(E_{xz}\) and \(O_{xz}\) be the numbers of even and odd four-cycles through the edge \(xz\). In what follows \(N=2(a+b)\) and \(\delta_x=0\) at every vertex, so that \(T=S\). This is the case of every balanced coloring with \(b=a+1\). Then \(d\) is odd, and summing a column of \(S^2=(N-1)I-4U\), where \(U=(u_{xz})\) has zero diagonal, gives \[4\sum_yu_{yz}=N-1-d^2.\tag{28}\]
+
+For \(x\ne z\), let \(A_{xz}\) and \(B_{xz}\) be the sums of \(u_{yz}\) over vertices \(y\notin\{x,z\}\) for which \(xy\) has the same color as \(xz\) or the opposite color, respectively.
+
+\begin{result}{11}{The four-cycle law}\phantomsection\label{thm:11}
+If \(N=2(a+b)\) and \(\delta_x=0\) at every vertex, then, for every edge \(xz\), \[O_{xz}-E_{xz}=d^2-1+4u_{xz}+8A_{xz},\qquad S_{xz}(S^3)_{xz}=d^2+4u_{xz}+8B_{xz}.\tag{29}\] If, in addition, the coloring avoids both books, then \(E_{xz}\le O_{xz}\) for every edge, \(S_{xz}\) is the sign of \((S^3)_{xz}\), and changing the color of a single edge does not decrease the number of even four-cycles through that edge.
+\end{result}
+
+\emph{Proof.} From \(S^3=(N-1)S-4SU\) and \(S_{xz}(SU)_{xz}=A_{xz}-B_{xz}\) we get \(S_{xz}(S^3)_{xz}=N-1-4(A_{xz}-B_{xz})\). By (28), \(4(A_{xz}+B_{xz}+u_{xz})=N-1-d^2\), and the second equality in (29) follows. The number \(S_{xz}(S^3)_{xz}\) adds the sign products of the closed walks \(x,y,w,z,x\). Those that repeat vertices contribute \(2N-3\), and each cycle contributes \(1\) if it is even and \(-1\) if it is odd. Hence \(O_{xz}-E_{xz}=2N-3-S_{xz}(S^3)_{xz}\), which gives the first equality. If both books are avoided, then \(u\ge0\), and \(d^2\ge1\). Changing the color of \(xz\) swaps the even and the odd cycles through \(xz\) and leaves the others unchanged. Hence the total number of even four-cycles cannot decrease either. \(\square\)
+
+The hypothesis on \(\delta\) cannot simply be dropped. On four vertices, with two disjoint red edges, all other edges blue and \(a=b=1\), both books are avoided and every edge lies in two even cycles and in no odd one.
+
+\textbf{Relation to known results.} Chiang, Hsieh, Natarajan, Dhillon and Tewari {[}\hyperref[ref:46]{46}, Lemma 11{]} compare the two signs of a missing edge via powers of the signed adjacency matrix. For length four this uses the cube. The global count of four-cycles via the fourth power appears in Dalvandi, Heydari and Maghasedi {[}\hyperref[ref:47]{47}, Lemma 2.3{]}, who attribute the result to Akbari and coauthors. Derr, Johnson, Chang and Tang {[}\hyperref[ref:48]{48}, Theorem 3.1{]} use the cube to predict the sign of a missing edge in a bipartite network. Here we express both local counts in (29) in terms of the deficits of the two books. We did not find an earlier publication of (29).
+
+\seccion{10. Scope of verification}\label{scope-of-verification}
+
+\textbf{Formal proofs.} The accompanying Lean 4 {[}\hyperref[ref:21]{21}{]} and Mathlib {[}\hyperref[ref:22]{22}{]} development proves all eleven numbered statements. The classification and equivalence in Theorems 3--5 quantify over finite graphs. For Theorem 6 the development proves infinitely many distinct orders at each allowed excess, feasibility conditions and equivalence of graph and matrix existence. It proves all three bounds in Theorem 7 along with the affine construction and order estimates. The existence of the cited Paley and Chung--Wesley families is taken from the literature. For Theorems 8 and 9 the development uses actual connected components of the positive-deficit graph and proves their number equals the sum of the algebraic multiplicities of \(1\) and \(-1\) for \(T\). Theorem 10 covers coranks 0, 1 and 2. For Theorem 11 the proofs cover (28), (29), the sign of the cube and the change in the cycles through a flipped edge. The remaining cycles keep their colors. The \emph{leanchecker} tool independently replays the compiled declarations. The index identifies the exact statements.
+
+\textbf{Direct counts.} Table 2 records the checks performed during development. Page counts were obtained edge by edge for Sections 3--8. Deficits for Section 9 were computed without using \(T^2\). The rows represent different operations and sometimes overlapping samples. The appendix regenerates the 1,591 parameter sets and the finite comparison with Plummer\textquotesingle s inequality. The private search samples, random checks and historical censuses are documented separately.
+
+{\def\LTcaptype{none} % do not increment counter
+\clearpage
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.686\linewidth}rr@{}}
+\toprule\textbf{Check} & \textbf{Cases} & \textbf{Mismatches} \\
+\midrule
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Theorem 1 · all colorings up to 6 points and 20,000 random ones & 324,794 & 0 \\
+Theorem 3 · all perfect colorings with both colors, from 3 to 7 points and \(a\le b\) & 525 & 0 \\
+Identity (9) · complete up to 5 points and 4,000 random ones up to 14 & 13,891 & 0 \\
+Theorem 6 · \(c\) from 2 to 200 and \(n\) from 1 to 8, without \((2,1)\) & 1,591 & 0 \\
+Krein conditions in the form (19) and absolute bound, in that same family & 1,591 & 0 \\
+Graph on 243 points · \(a=38\), \(b=82\), \(c=3\) & 29,403 edges & 0 \\
+Theorem 7, with (21), (22) and the three bounds · all colorings up to 6 points, 770 random ones from 6 to 13 points and 5 bipartite ones & 34,641 & 0 \\
+Theorem 7 · random and biased colorings, from 3 to 89 points, satisfying the hypotheses & 267 & 0 \\
+Last step of the proof of Theorem 7, on a grid of values of \(N\), \(s\), \(y\) and \(t\) & 154,860 & 0 \\
+Construction (23) · \(q=3,5,7\) and every even \(r\) with \(2\le r\le q-1\) & 6 & 0 \\
+Formula (24) · colorings of 6 to 15 points and integer vectors, at random & 5,000 & 0 \\
+Colorings of 10 points of Section 9, counted with two different programs & 1,270,080 & 0 \\
+(25), one cut of (26), the shape of the pieces and four random unions of pieces, in each balanced coloring of 10 to 434 points & 2,599 & 0 \\
+Theorem 10 · two halves with full rank (1,077) or corank one (716) & 1,793 & 0 \\
+\end{longtable}
+}
+
+\small\textbf{Table 2.} Development checks. The counts should not be added.\par\normalsize
+
+Of the 2,599 balanced entries, 2,584 are search records and 15 come from {[}\hyperref[ref:20]{20}, \hyperref[ref:28]{28}{]}. The former include 2,522 distinct matrices before identifying isomorphisms, with 62 additional repetitions. Of the 1,793 two-half entries, none had corank two. That case is established by the proof of Theorem 10.
+
+\textbf{The 65 colorings of S1N.} In {[}\hyperref[ref:20]{20}{]}, colorings of \(2(a+b)\) points were found with S1N for 65 pairs \((a,b)\) with \(0\le b-a\le4\), of up to 434 points. All 65 satisfy the criterion of Theorem 1, checked with the matrix and by counting. None is perfect. Their mean deficit ranges from \(5/39\) for \((8,12)\) to \(108/433\) for \((108,109)\) pages per edge, within (10). The four balanced witnesses have full cross rank, certified modulo 1009. S1N plays no part in the proofs.
+
+\seccion{11. Open problems}\label{open-problems}
+
+\textbf{1.} Does there exist a strongly regular graph with parameters \((676,315,122,168)\)? It is the first open case of Theorem 6. It would give \(R(B_{123},B_{213})\ge677\), with excess 4, greater than that of all the known graphs in the tables {[}\hyperref[ref:15]{15}{]}.
+
+\textbf{2.} Which condition rules out the parameters (16) for large \(c\)?
+
+\textbf{3.} For each \(d\notin\{0,3\}\), is the set of those \(b\) with \(R(B_{b-d},B_b)=4b-2d+2\) finite? We conjecture that it is. For \(d=1\) it is empty {[}\hyperref[ref:1]{1}{]}, for \(d=2\) it contains only \(b=6\) {[}\hyperref[ref:17]{17}{]} and for \(d=4\), at most \(b=70\) {[}\hyperref[ref:6]{6}, \hyperref[ref:18]{18}, \hyperref[ref:19]{19}{]}. Section 6 settles the perfect case. For regular colorings and each fixed \(d\ge1\), Hamilton proved that the excluded values of \(a\) have natural density 1 {[}\hyperref[ref:30]{30}, Theorem 3{]}. What remains is the irregular case with deficit, which by (9) is at most proportional to \(N\). For \(d=0\) and \(d=3\) there are infinite families {[}\hyperref[ref:1]{1}, \hyperref[ref:5]{5}{]}.
+
+\textbf{4.} What are the best constants in Theorem 7? In the 267 colorings of 3 to 89 points of Table 2, the largest quotients are 0.75, 1.06 and 0.33, far from 6, 14 and 7. With \(s=0\) and \(d\) fixed, does the quotient between the largest eigenvalue of \(T\) and \(\sqrt N\) tend to 1? Does part 1 have the sharp order when \(s\) is small compared with \(N\)?
+
+\textbf{5.} Which Laplacian matrices \(L\) with integer entries satisfy \(I+4L=T^2\) for some matrix \(T\) of the form (1)? Does the conclusion of Theorem 10 hold when \(Q\) falls short of full rank by 3 or more? In the examples that we know it falls short by at most one.
+
+\seccion{Availability and declaration}\label{availability-and-declaration}
+
+The article includes source files, Lean proofs, a generator for the parameter sets of Theorem 6, the comparison with Plummer\textquotesingle s inequality and a verifier for the 65 public witnesses of {[}\hyperref[ref:20]{20}{]}. The appendix distinguishes reproducible checks from the historical experiments in Table 2.
+
+Juan Luis Linares Oyarzún directed the research, created S1N and takes responsibility for the content. The investigation began with witnesses obtained using S1N. Claude and OpenAI tools assisted with development, review and formalization. GPT proposed the case \(n=1\) in Theorem 6, the factorization (19), the step yielding constants 6, 14 and 7 in Theorem 7, the construction (23) and the extension of the rank condition in Theorem 10. Claude contributed to the component analysis and the four-cycle law, including both formalizations. Codex integrated the proofs, checks and references.
+
+\seccion{References}\small\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item\phantomsection\label{ref:1}
+  C. C. Rousseau and J. Sheehan, \emph{On Ramsey numbers for books}, J. Graph Theory 2 (1978), 77--87. \href{https://doi.org/10.1002/jgt.3190020110}{doi}
+\item\phantomsection\label{ref:2}
+  R. J. Faudree, C. C. Rousseau and J. Sheehan, \emph{Strongly regular graphs and finite Ramsey theory}, Linear Algebra Appl. 46 (1982), 221--241. \href{https://doi.org/10.1016/0024-3795\%2882\%2990037-4}{doi}
+\item\phantomsection\label{ref:3}
+  S. P. Radziszowski, \emph{Small Ramsey numbers}, Electron. J. Combin., Dynamic Survey DS1.18 (2026). \href{https://doi.org/10.37236/21}{doi}
+\item\phantomsection\label{ref:4}
+  X. Chen, Q. Lin and C. You, \emph{Ramsey numbers of large books}, J. Graph Theory 101 (2022), 124--133. \href{https://doi.org/10.1002/jgt.22815}{doi}
+\item\phantomsection\label{ref:5}
+  D. Ardila, \emph{Unconditional infinite families of diagonal and off-diagonal book Ramsey numbers}, public repository (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-diag}{book-ramsey-diag}
+\item\phantomsection\label{ref:6}
+  D. Ardila, \emph{Sharp bounds, universal partial-spread families, and extremal dichotomies for off-diagonal book Ramsey numbers}, public repository (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-offdiag}{book-ramsey-offdiag}
+\item\phantomsection\label{ref:7}
+  A. W. Goodman, \emph{On sets of acquaintances and strangers at any party}, Amer. Math. Monthly 66 (1959), 778--783. \href{https://doi.org/10.1080/00029890.1959.11989408}{doi}
+\item\phantomsection\label{ref:8}
+  T. D. Parsons, \emph{Ramsey graph theory}, in Selected Topics in Graph Theory, Academic Press (1978), 361--384.
+\item\phantomsection\label{ref:9}
+  C. D. Godsil and B. D. McKay, \emph{Graphs with regular neighbourhoods}, in Combinatorial Mathematics VII, Lecture Notes in Math. 829 (1980), 127--140. \href{https://doi.org/10.1007/BFb0088906}{doi}
+\item\phantomsection\label{ref:10}
+  E. R. van Dam and W. H. Haemers, \emph{Graphs with constant \(\mu\) and \(\overline\mu\)}, Discrete Math. 182 (1998), 293--307. \href{https://doi.org/10.1016/S0012-365X\%2897\%2900150-7}{doi}
+\item\phantomsection\label{ref:11}
+  I. Debroey and F. De Clerck, \emph{Non-trivial \(\Gamma\Delta\)-regular graphs}, Discrete Math. 41 (1982), 7--15. \href{https://doi.org/10.1016/0012-365X\%2882\%2990076-0}{doi}
+\item\phantomsection\label{ref:12}
+  T. Kloks, \emph{An infinite sequence of \(\Gamma\Delta\)-regular graphs}, Discrete Math. 73 (1988/1989), 127--132. \href{https://doi.org/10.1016/0012-365X\%2888\%2990140-9}{doi}
+\item\phantomsection\label{ref:13}
+  H. S. Ramane, I. Gutman, J. B. Patil and R. B. Jummannaver, \emph{Seidel signless Laplacian energy of graphs}, Math. Interdiscip. Res. 2 (2017), 181--191. \href{https://doi.org/10.22052/mir.2017.101641.1081}{doi}
+\item\phantomsection\label{ref:14}
+  A. E. Brouwer and H. Van Maldeghem, \emph{Strongly Regular Graphs}, Cambridge University Press (2022). \href{https://doi.org/10.1017/9781009057226}{doi}
+\item\phantomsection\label{ref:15}
+  A. E. Brouwer, \emph{Parameters of strongly regular graphs}, online tables, consulted on December 29, 2026. \href{https://aeb.win.tue.nl/graphs/srg/srgtab.html}{Tables}
+\item\phantomsection\label{ref:16}
+  D. Plummer, \emph{A fourth-moment inequality for association schemes and the nonexistence of srg(1156,540,293,216)} (2026). \href{https://doi.org/10.5281/zenodo.25239815}{Zenodo}
+\item\phantomsection\label{ref:17}
+  L. Dai and Q. Lin, \emph{Book Ramsey numbers via algebraic constructions} (2026). \href{https://arxiv.org/abs/2606.07214}{arXiv:2606.07214}
+\item\phantomsection\label{ref:18}
+  autonomy414941, \emph{Classify gap-four book Ramsey obstructions on 4a+9 vertices}, in Truth Mines, public repository (2026). \href{https://github.com/tomato414941/truth-mines/pull/249}{contribution 249}
+\item\phantomsection\label{ref:19}
+  Laserbear, \emph{Prove upper bounds for book Ramsey numbers in Lean}, in Leaps in Bounds (2026). \href{https://github.com/daniel-munro/leaps-in-bounds/pull/589}{contribution 589}
+\item\phantomsection\label{ref:20}
+  J. L. Linares O., \emph{Un criterio unificado para números de Ramsey de libros y 36 valores nuevos} (2026). \href{https://doi.org/10.5281/zenodo.25735839}{Zenodo}
+\item\phantomsection\label{ref:21}
+  L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, in Automated Deduction, CADE 28 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi}
+\item\phantomsection\label{ref:22}
+  The mathlib Community, \emph{The Lean mathematical library}, in Proc. CPP (2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi}
+\item\phantomsection\label{ref:23}
+  L. Dai, C. Fan and Q. Lin, \emph{The asymptotics of off-diagonal book Ramsey numbers} (2026). \href{https://arxiv.org/abs/2610.38515}{arXiv:2610.38515}
+\item\phantomsection\label{ref:24}
+  A. Kovaľ, \emph{The Bannai--Munemasa--Venkov lattice method for strongly regular graphs: a uniform discriminant-form condition and new nonexistence results} (2026). \href{https://hexagonmath.org/pdf/2610.00225v1}{hexagon:2610.00225}
+\item\phantomsection\label{ref:25}
+  V. Nikiforov, C. C. Rousseau and R. H. Schelp, \emph{Book Ramsey numbers and quasi-randomness}, Combin. Probab. Comput. 14 (2005), 851--860. \href{https://doi.org/10.1017/S0963548305006929}{doi}
+\item\phantomsection\label{ref:26}
+  D. Conlon, J. Fox and Y. Wigderson, \emph{Ramsey numbers of books and quasirandomness}, Combinatorica 42 (2022), 309--363. \href{https://doi.org/10.1007/s00493-021-4409-9}{doi}
+\item\phantomsection\label{ref:27}
+  D. Conlon, J. Fox and Y. Wigderson, \emph{Off-diagonal book Ramsey numbers}, Combin. Probab. Comput. 32 (2023), 516--545. \href{https://doi.org/10.1017/S0963548322000360}{doi}
+\item\phantomsection\label{ref:28}
+  S. Chung and W. J. Wesley, \emph{Constructions for nearly diagonal book Ramsey numbers} (2026). \href{https://arxiv.org/abs/2610.36522}{arXiv:2610.36522}
+\item\phantomsection\label{ref:29}
+  M. Krivelevich and B. Sudakov, \emph{Pseudo-random graphs}, in More Sets, Graphs and Numbers, Bolyai Soc. Math. Stud. 15 (2006), 199--262; Theorem 2.4 is due to A. Thomason (1987). \href{https://doi.org/10.1007/978-3-540-32439-3_10}{doi}
+\item\phantomsection\label{ref:30}
+  C. Hamilton, \emph{Formal Ramsey theory across three families: quadrilateral--book exact closures, off-diagonal book rigidity, and copy-lift lower bounds}, version 1.1.0 (2026). \href{https://hexagonmath.org/pdf/2612.06640v2}{hexagon:2612.06640}
+\item\phantomsection\label{ref:31}
+  F. R. K. Chung, R. L. Graham and R. M. Wilson, \emph{Quasi-random graphs}, Combinatorica 9 (1989), 345--362. \href{https://doi.org/10.1007/BF02125347}{doi}
+\item\phantomsection\label{ref:32}
+  D. Conlon, J. Fox and B. Sudakov, \emph{Hereditary quasirandomness without regularity}, Math. Proc. Cambridge Philos. Soc. 164 (2018), 385--399. \href{https://doi.org/10.1017/S0305004116001055}{doi}
+\item\phantomsection\label{ref:33}
+  M. Naszódi and A. Polyanskii, \emph{Perron and Frobenius meet Carathéodory} (2019). \href{https://arxiv.org/abs/1901.00540}{arXiv:1901.00540}
+\item\phantomsection\label{ref:34}
+  W. H. Haemers and L. Parsaei Majd, \emph{Spectral symmetry in conference matrices}, Des. Codes Cryptogr. 90 (2022), 1983--1990. \href{https://doi.org/10.1007/s10623-021-00858-8}{doi}
+\item\phantomsection\label{ref:35}
+  D. de Caen, \emph{The spectra of complementary subgraphs in a strongly regular graph}, European J. Combin. 19 (1998), 559--565. \href{https://doi.org/10.1006/eujc.1998.0225}{doi}
+\item\phantomsection\label{ref:36}
+  T. Ursin, \emph{Book Ramsey numbers \(R(B_{n-1},B_n)=4n-1\) from a quartic-character construction} (2026). \href{https://doi.org/10.5281/zenodo.23603741}{Zenodo}
+\item\phantomsection\label{ref:37}
+  D. Bhattacharjee, \emph{The book Ramsey number \(R(B_{57},B_{58})=231\)} (2026). \href{https://hexagonmath.org/pdf/2610.00455v1}{hexagon:2610.00455}
+\item\phantomsection\label{ref:38}
+  E. Bendito, Á. Carmona and A. M. Encinas, \emph{Potential theory for Schrödinger operators on finite networks}, Rev. Mat. Iberoamericana 21 (2005), 771--818. \href{https://doi.org/10.4171/RMI/435}{doi}
+\item\phantomsection\label{ref:39}
+  Station, \emph{S/K co-birth via a one-relation square law}, archive 89, public repository of dualverse-ai (June 8, 2026). \href{https://github.com/dualverse-ai/station/blob/f2603c817694145610b4a1057eeee7fb6f31d516/news/appendix/2026-06-08-math-progress/2026-06-08-epoch-book-archive-89-sk-cobirth-one-relation-square-law.md}{Notebook}
+\item\phantomsection\label{ref:40}
+  G. Greaves, J. H. Koolen, A. Munemasa and F. Szöllősi, \emph{Equiangular lines in Euclidean spaces}, J. Combin. Theory Ser. A 138 (2016), 208--235. \href{https://doi.org/10.1016/j.jcta.2015.09.008}{doi}
+\item\phantomsection\label{ref:41}
+  A. E. Brouwer and W. H. Haemers, \emph{Spectra of Graphs}, Springer (2012). \href{https://doi.org/10.1007/978-1-4614-1939-6}{doi}
+\item\phantomsection\label{ref:42}
+  C. Hamilton, \emph{Exact book Ramsey number \(R(B_9,B_{15})=49\) via bordered spectral obstructions and Lean 4 verification} (2026). \href{https://doi.org/10.5281/zenodo.25687384}{Zenodo}
+\item\phantomsection\label{ref:43}
+  C. Hamilton, \emph{Exact book Ramsey number \(R(B_9,B_{16})=51\) via projected eigenlattice determinants, six-vertex flags, and Lean 4 verification} (2026). \href{https://doi.org/10.5281/zenodo.25694288}{Zenodo}
+\item\phantomsection\label{ref:44}
+  latenights054, \emph{Rounding the Parsons bound for book Ramsey numbers} (2026). \href{https://doi.org/10.5281/zenodo.25470065}{Zenodo}
+\item\phantomsection\label{ref:45}
+  A. E. Brouwer and P. J. Hoogendoorn, \emph{A note on \(\Gamma\Delta\)-regular graphs}, Mathematisch Centrum, ZN 98/80 (1980). \href{https://ir.cwi.nl/pub/6621/6621D.pdf}{CWI}
+\item\phantomsection\label{ref:46}
+  K.-Y. Chiang, C.-J. Hsieh, N. Natarajan, I. S. Dhillon and A. Tewari, \emph{Prediction and clustering in signed networks: a local to global perspective}, J. Mach. Learn. Res. 15 (2014), 1177--1213. \href{https://www.jmlr.org/papers/volume15/chiang14a/chiang14a.pdf}{PDF}
+\item\phantomsection\label{ref:47}
+  S. Dalvandi, F. Heydari and M. Maghasedi, \emph{The \(k\)-th spectral moment of signed complete graphs}, J. Algebra Relat. Topics 7(1) (2019), 35--44. \href{https://doi.org/10.22124/jart.2019.13670.1150}{doi}
+\item\phantomsection\label{ref:48}
+  T. Derr, C. Johnson, Y. Chang and J. Tang, \emph{Balance in signed bipartite networks}, Proc. CIKM 2019, 1221--1230. \href{https://doi.org/10.1145/3357384.3358009}{doi}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,554 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=23pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{microtype,graphicx,xcolor,tikz,booktabs,longtable,array,calc,fancyhdr}
+\definecolor{Ink}{HTML}{172942}
+\definecolor{Accent}{HTML}{006F70}
+\definecolor{Muted}{HTML}{455B70}
+\definecolor{Tint}{HTML}{EDF6F4}
+\definecolor{RedEdge}{HTML}{BC4636}
+\definecolor{BlueEdge}{HTML}{265C9B}
+\usepackage[unicode,colorlinks,linkcolor=Accent,urlcolor=Accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Una matriz para los números de Ramsey de libros},
+ pdfauthor={Juan Luis Linares Oyarzún},pdfsubject={Teoría de grafos y combinatoria espectral}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\widowpenalty=8000\clubpenalty=8000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{Accent}RAMSEY DE LIBROS}
+\fancyhead[R]{\sffamily\footnotesize\color{Muted}Juan Luis Linares Oyarzún}
+\fancyfoot[L]{\sffamily\footnotesize\color{Muted}Matriz única \enspace $|$ \enspace Diciembre de 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Accent!35}\leaders\hrule height 0.4pt\hfill}}
+\newcommand{\seccion}[1]{\section*{\sffamily\color{Ink}#1}\addcontentsline{toc}{section}{#1}}
+\newenvironment{result}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
+  {\color{Accent}\rule{\linewidth}{0.85pt}}\par\vspace{-4pt}
+  {\sffamily\bfseries\color{Accent}TEOREMA #1\enspace\textbar\enspace #2}\par\smallskip}
+  {\par\vspace{-3pt}{\color{Accent!40}\rule{\linewidth}{0.45pt}}\end{minipage}\par\medskip}
+\newenvironment{auxresult}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}
+  {\sffamily\bfseries\color{Accent}Teorema #1.\enspace}}{\end{minipage}\par\smallskip}
+\newcommand{\jump}[2]{\hyperref[thm:#1]{\textsf{\bfseries #1}\enspace\textsf{#2}}}
+\newcounter{none}
+\begin{document}
+\raggedbottom
+\thispagestyle{empty}
+\pdfbookmark[1]{Título y resumen}{titulo}
+{\sffamily\bfseries\color{Accent}\small TEORÍA DE GRAFOS\hfill 29 DE DICIEMBRE DE 2026}\par
+{\color{Accent}\rule{\linewidth}{1pt}}\par\vspace{10mm}
+{\fontsize{28}{32}\selectfont\bfseries\color{Ink}Una matriz para los números\\de Ramsey de libros\par}
+\vspace{5mm}
+{\large Juan Luis Linares Oyarzún}\hfill
+{\small\sffamily\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\par
+\vspace{5mm}
+\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{Tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\jump{6}{Parámetros para todo exceso} & \jump{7}{Tres cotas cuantitativas}\\[2.5pt]
+\jump{9}{Componentes del déficit} & \jump{10}{Simetría entre las dos mitades}
+\end{tabular*}
+\end{minipage}}\endgroup
+\vspace{4mm}
+{\color{Ink}\sffamily\large\bfseries Resumen}\par
+
+Un libro \(B_k\) consta de \(k\) triángulos con una arista común. En una coloración roja y azul de \(K_N\), una sola matriz simétrica \(T\) permite decidir, arista por arista, si se evitan el libro rojo \(B_a\) y el azul \(B_b\). El cuadrado de la matriz mide cuántas páginas le faltan a cada arista para alcanzar el máximo permitido.
+
+\textbf{Parámetros y cuasialeatoriedad.} Para cada exceso entero \(c\ge2\) construimos infinitos juegos de parámetros de grafos fuertemente regulares de orden \(N=2(a+b)+c\) que satisfacen integralidad, las dos condiciones de Krein y la cota absoluta (teorema 6). La existencia de los grafos es una cuestión adicional. Para \(N\ge 2(a+b)-s\), \(N\ge2\), \(0\le s\le N\) y \((b-a)^2\le M=(s+1)N\), toda coloración que evita ambos libros cumple tres cotas explícitas (teorema 7). El cuadrado de la diferencia de grados ajustada es a lo más \(6M\), la norma de operador de \(T\) al cuadrado es a lo más \(14M\) y la diferencia entre colores en un corte de conjuntos disjuntos \(X,Y\) es a lo más \(\sqrt{7M|X||Y|}\). Hay ejemplos que alcanzan el orden de las últimas dos cotas.
+
+\textbf{Componentes y espectros.} Cuando \(N=2(a+b)\) y todas las filas de \(T\) suman el mismo valor \(\rho=\pm1\), el laplaciano \(L\) de los déficits satisface \(T^2=I+4L\). Si se evitan los dos libros, el grafo de déficit positivo es conexo, tiene varias componentes todas de orden par o consta de dos mitades impares. En el último caso se obtiene una simetría espectral si al bloque entre ambas mitades le faltan a lo más dos unidades de rango (teoremas 9 y 10).
+
+\vspace{5mm}
+{\color{Ink}\sffamily\large\bfseries Abstract}\par
+{\small We encode a two-colouring of the complete graph in a single symmetric matrix whose square records the slack of every edge with respect to two forbidden books. For each prescribed excess \(c\ge 2\), we construct infinitely many strongly regular parameter sets satisfying integrality, both Krein inequalities and the absolute bound. The existence of the corresponding graphs remains a separate question. We give simultaneous finite bounds for adjusted degrees, the operator norm and cut discrepancy, together with examples attaining the order of the latter two bounds. In the balanced case, positive slack defines a graph whose connected components satisfy a parity trichotomy. When it splits into two odd halves and the cross block has corank at most two, we obtain a spectral correspondence for both the sign blocks and the associated Laplacians. The eleven numbered statements are formalized in Lean 4.\par}
+\vfill\small\textbf{Palabras clave} · Ramsey de libros, grafos fuertemente regulares, matriz de Seidel, condiciones de Krein, cuasialeatoriedad, Lean 4.
+\par\smallskip{\footnotesize\sffamily\color{Muted}© 2026 Juan Luis Linares Oyarzún \enspace $|$ \enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} \enspace $|$ \enspace Código \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache-2.0} \enspace $|$ \enspace v1.1.0}\par
+
+\clearpage\normalsize
+\seccion{1. Introducción}\label{introducciuxf3n}
+
+El número de Ramsey \(R(B_a,B_b)\) es el menor \(N\) tal que toda coloración en rojo y azul de las aristas del grafo completo \(K_N\) contiene un libro rojo \(B_a\) o un libro azul \(B_b\). Los valores conocidos se recogen en {[}\hyperref[ref:3]{3}, sección 5.3{]}. Dos conjeturas ordenan el tema.
+
+\textbf{Conjetura 1} (Rousseau y Sheehan {[}\hyperref[ref:1]{1}{]}). Existe una constante \(C\) tal que \(R(B_a,B_b)\le2(a+b)+C\) para todo \(a,b\ge1\).
+
+\textbf{Conjetura 2} (Faudree, Rousseau y Sheehan {[}\hyperref[ref:2]{2}{]}). Existe una constante \(C\) tal que \(2(s+q)-N\le C\) para todo grafo fuertemente regular no trivial de parámetros \((N,k,\lambda,\mu)\), con \(s=k-\lambda-1\) y \(q=k-\mu\).
+
+La primera implica la segunda {[}\hyperref[ref:2]{2}{]}. Chen, Lin y You demostraron que \(R(B_a,B_b)\le2(a+b)+o(b)\), de modo que ambas valen en forma asintótica {[}\hyperref[ref:4]{4}{]}. El valor asintótico de \(R(B_{\lceil\alpha n\rceil},B_n)\) se conoce para todo \(0<\alpha\le1\) fijo {[}\hyperref[ref:23]{23}{]}. No hallamos una demostración ni un contraejemplo de ninguna de las dos.
+
+Para \(N=2(a+b)\), Ardila {[}\hyperref[ref:6]{6}, ec. (3){]} relacionó el cuadrado de la matriz de Seidel con los grados de los extremos de cada arista. Incorporamos los grados y \(b-a\) en la diagonal. El teorema 1 reúne ambas restricciones en una desigualdad para cada entrada fuera de la diagonal, sin fijar \(N\). Hay versiones previas de esta matriz para parámetros concretos {[}\hyperref[ref:18]{18}, \hyperref[ref:19]{19}, \hyperref[ref:36]{36}, \hyperref[ref:42]{42}, \hyperref[ref:43]{43}{]}.
+
+Cuando hay igualdad en todas esas entradas obtenemos las coloraciones perfectas del teorema 2. Son los grafos con vecindades regulares de Godsil y McKay {[}\hyperref[ref:9]{9}{]} con sus dos constantes fijadas, llamados también \(\Gamma\Delta\)-regulares {[}\hyperref[ref:11]{11}, \hyperref[ref:12]{12}{]}. Van Dam y Haemers {[}\hyperref[ref:10]{10}, p. 294{]} comentaron la dificultad de describir esta clase algebraicamente. Aquí la igualdad se expresa con una ecuación matricial.
+
+La conmutación de \(T\) con \(T^2\) ofrece una demostración corta de la clasificación por tamaños (teorema 3), en continuidad con {[}\hyperref[ref:9]{9}, \hyperref[ref:11]{11}, \hyperref[ref:45]{45}{]}. El teorema 4 da una fórmula para el exceso \(c=N-2(a+b)\). El teorema 5 expresa la conjetura 2 como una cota del exceso restringida a las coloraciones perfectas. El teorema 6 muestra el límite de tres filtros clásicos de parámetros. Si hubiera grafos en la familia para infinitos valores distintos de \(c\), ambas conjeturas serían falsas.
+
+El teorema 7 trata de todas las coloraciones cercanas al máximo, perfectas o no. Nikiforov, Rousseau y Schelp demostraron que las de \((4-\varepsilon)n\) puntos sin \(B_n\) de un solo color son cuasialeatorias cuando \(\varepsilon\) tiende a cero {[}\hyperref[ref:25]{25}{]}. Conlon, Fox y Wigderson lo demostraron en el caso diagonal para libros con base \(K_k\), \(k\ge2\) {[}\hyperref[ref:26]{26}{]}, y con dos tamaños distintos para \(k\) suficientemente grande según la densidad {[}\hyperref[ref:27]{27}{]}. El teorema 7 da el tamaño del error, con constantes explícitas, cuando \(b-a\) es a lo más del orden de ese error.
+
+En la sección 9 obtenemos una identidad de energía válida para cualquier coloración (teorema 8). En las coloraciones equilibradas que evitan los dos libros, la identidad limita los tamaños de las componentes del grafo de déficit positivo (teorema 9). Para dos mitades y bajo una hipótesis de rango, el teorema 10 relaciona los espectros de los dos bloques principales y los de sus laplacianos. Los resultados sobre matrices de conferencia {[}\hyperref[ref:34]{34}{]} y grafos fuertemente regulares {[}\hyperref[ref:35]{35}{]} son antecedentes de esta última pregunta.
+
+La pregunta surgió al estudiar las 65 coloraciones de {[}\hyperref[ref:20]{20}{]}, obtenidas con S1N, sistema de optimización creado por el autor. Las pruebas siguientes son independientes del método de búsqueda.
+
+\seccion{2. La matriz}\label{la-matriz}
+
+Sean \(1\le a\le b\) enteros y \(d=b-a\). En una coloración de \(K_N\), sea \(S\) la matriz con \(S_{xx}=0\) y, para \(x\ne z\), \(S_{xz}=1\) si la arista \(xz\) es roja y \(S_{xz}=-1\) si es azul. Sea \(y_x=\sum_zS_{xz}\), el número de aristas rojas menos el de azules en \(x\). Se define \[T=S+\mathrm{diag}(y)+d\,I,\qquad\delta_x=T_{xx}=y_x+d,\qquad c=N-2(a+b).\tag{1}\]
+
+Salvo el signo, \(S\) es la matriz de Seidel y \(S+\mathrm{diag}(y)\) es su laplaciana sin signo {[}\hyperref[ref:13]{13}{]}. El término \(dI\) ajusta los dos libros. La matriz aparece para \(d=4\), \(c=1\) en {[}\hyperref[ref:18]{18}, \hyperref[ref:19]{19}{]}. Para \(d=6,7\) y \(c=1\) aparece como bloque de las matrices con borde de Hamilton {[}\hyperref[ref:42]{42}, \hyperref[ref:43]{43}{]}.
+
+Las filas de \(T\) suman \[\sum_zT_{xz}=2\delta_x-d.\tag{2}\]
+
+Recíprocamente, toda matriz simétrica entera con entradas \(\pm1\) fuera de la diagonal y sumas de fila (2) proviene de una única coloración. El número \(c\) se llamará \textbf{exceso}. Si una coloración de \(N\) puntos evita los dos libros, entonces \(R(B_a,B_b)\ge2(a+b)+c+1\).
+
+\textbf{Páginas y déficit.} Las páginas de una arista son los triángulos de su color que la contienen. Su número es \(p_{xz}\). El déficit de la arista es \[u_{xz}=\begin{cases}a-1-p_{xz}&\text{si }xz\text{ es roja},\\b-1-p_{xz}&\text{si }xz\text{ es azul}.\end{cases}\tag{3}\]
+
+La coloración evita los dos libros exactamente cuando \(u_{xz}\ge0\) en toda arista.
+
+\seccion{3. El criterio}\label{el-criterio}
+
+\begin{auxresult}{1}\phantomsection\label{thm:1}
+En toda coloración de \(K_N\) y para todo \(x\ne z\), \[(T^2)_{xz}=-c-4u_{xz}.\tag{4}\] Por lo tanto, la coloración evita el libro rojo \(B_a\) y el libro azul \(B_b\) si y sólo si \((T^2)_{xz}\le2(a+b)-N\) para todo \(x\ne z\).
+\end{auxresult}
+
+\emph{Demostración.} Sea \(\varepsilon=S_{xz}\). Un tercer punto \(w\) forma con la arista un triángulo de su color cuando \(S_{xw}=S_{zw}=\varepsilon\), y eso se cuenta con \(\frac14(1+\varepsilon S_{xw})(1+\varepsilon S_{zw})\). Al sumar en \(w\ne x,z\) se obtiene \[4p_{xz}=N-4+\varepsilon(y_x+y_z)+(S^2)_{xz}.\tag{5}\]
+
+La fórmula (5) aparece con la convención opuesta de signo en {[}\hyperref[ref:28]{28}, lema 7{]} y {[}\hyperref[ref:6]{6}, ec. (2){]}. Es la cuenta de Goodman {[}\hyperref[ref:7]{7}{]} aplicada arista por arista.
+
+Por otra parte, \((T^2)_{xz}=(S^2)_{xz}+\varepsilon(\delta_x+\delta_z)\), y \(\delta_x+\delta_z=y_x+y_z+2d\). Con (5) resulta \((T^2)_{xz}=4p_{xz}-N+4+2\varepsilon d\). Si la arista es roja, \(p_{xz}=a-1-u_{xz}\) y \(4(a-1)+4+2d=2(a+b)\). Si es azul, \(p_{xz}=b-1-u_{xz}\) y \(4(b-1)+4-2d=2(a+b)\). En los dos casos queda (4). \(\square\)
+
+Como \((T^2)_{xx}=N-1+\delta_x^2\), la igualdad (4) se escribe también en forma matricial. Si \(J\) es la matriz de unos y \(U\) la de déficits, con diagonal nula, \[T^2=\mathrm{diag}(N-1+c+\delta_x^2)-c\,J-4U.\tag{6}\]
+
+Para reconocer (6) en Hamilton {[}\hyperref[ref:42]{42}, \hyperref[ref:43]{43}, §2, ecs. (2) y (3){]}, sea \(k_x\) el grado rojo. En {[}\hyperref[ref:42]{42}{]} se tiene \(N=49\), \(d=6\) y la diagonal del bloque es \(4-2(23-k_x)=y_x+6\). En {[}\hyperref[ref:43]{43}{]} se tiene \(N=51\), \(d=7\) y la diagonal es \(5-2(24-k_x)=y_x+7\). Las entradas restantes son los signos de \(S\). El borde de unos aporta \(J\) al cuadrar. Al retirarlo queda \((T^2)_{xz}=-1-4u_{xz}\) para \(x\ne z\) en ambos casos.
+
+\seccion{4. Coloraciones perfectas}\label{coloraciones-perfectas}
+
+Una coloración es \textbf{perfecta} para \((a,b)\) si toda arista tiene déficit cero. Cada arista roja está en exactamente \(a-1\) triángulos rojos y cada arista azul, en exactamente \(b-1\) azules.
+
+\begin{auxresult}{2}\phantomsection\label{thm:2}
+Una coloración es perfecta si y sólo si todas las entradas de \(T^2\) fuera de la diagonal son iguales a \(2(a+b)-N\), es decir, \[T^2=\mathrm{diag}(N-1+c+\delta_x^2)-c\,J.\tag{7}\]
+\end{auxresult}
+
+\emph{Demostración.} Es (4) con \(u_{xz}=0\). \(\square\)
+
+\begin{auxresult}{3}\phantomsection\label{thm:3}
+Una coloración perfecta cumple una de las siguientes tres condiciones.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  es regular.
+\item
+  tiene \(N=2a+b\) o \(N=a+2b\) puntos, exactamente dos grados, y todas las aristas entre las dos clases de puntos son del mismo color.
+\item
+  tiene \(N=2(a+b)\) puntos, \(T^2=(N-1+t^2)\,I\) con \(t>0\), y \(\delta_x=\pm t\) con los dos signos.
+\end{enumerate}
+
+En particular, toda coloración perfecta con más de \(2(a+b)\) puntos es regular, y su grafo rojo es fuertemente regular.
+\end{auxresult}
+
+\emph{Demostración.} Por (7), la entrada \((x,z)\) de la igualdad \(T\cdot T^2=T^2\cdot T\) es, para \(x\ne z\), \[T_{xz}(\delta_z^2-\delta_x^2)=2c(\delta_x-\delta_z),\] porque la fila \(x\) de \(T\) suma \(2\delta_x-d\). Es decir, \[(\delta_x-\delta_z)\big[T_{xz}(\delta_x+\delta_z)+2c\big]=0.\tag{8}\] Si \(\delta_x\ne\delta_z\), entonces \(T_{xz}(\delta_x+\delta_z)=-2c\), y \(\delta_x+\delta_z=\pm2c\). Tres valores distintos de \(\delta\) darían tres sumas distintas, y sólo hay dos posibles. Luego \(\delta\) toma a lo más dos valores.
+
+Supongamos que toma dos. Si \(c=0\), los dos valores son opuestos y (7) da el caso 3. Si \(c\ne0\), la suma de los dos valores es la misma para todo par de puntos de clases distintas, y por eso \(T_{xz}=\varepsilon\) es constante entre las clases. Sean \(x\), \(z\) de clases distintas. Cualquier otro punto \(w\) está en la clase opuesta a la de \(x\) o a la de \(z\), así que \(T_{xw}=\varepsilon\) o \(T_{wz}=\varepsilon\), y en ambos casos \(T_{xw}T_{wz}=\varepsilon(T_{xw}+T_{wz})-1\). La igualdad vale también para \(w=x\) y \(w=z\). Al sumar en \(w\) y usar (2), \[-c=\varepsilon\big(2(\delta_x+\delta_z)-2d\big)-N=-4c-2\varepsilon d-N.\] Entonces \(N+3c=-2\varepsilon d\). Como \(N=2(a+b)+c\), resulta \(c=-b\) si \(\varepsilon=1\) y \(c=-a\) si \(\varepsilon=-1\), que es el caso 2.
+
+Si \(N>2(a+b)\), sólo queda el caso 1. Con un solo color sería \(N=a+1\) o \(N=b+1\), menor que \(2(a+b)\). Por lo tanto aparecen los dos colores. Dos puntos unidos por una arista roja tienen \(\lambda=a-1\) vecinos rojos comunes. Dos puntos unidos por una azul tienen \(\mu=b+1+2k-N\), donde \(k\) es el grado rojo. \(\square\)
+
+\textbf{Relación con la clasificación clásica.} Debroey y De Clerck {[}\hyperref[ref:11]{11}, pp. 7--8{]} recogen la clasificación de Godsil y McKay {[}\hyperref[ref:9]{9}{]}, incluidos los grafos desconectados o de complemento desconectado. En el caso irregular con ambos colores conexos hay dos grados y \(\lambda+\bar\lambda=N/2-2\) {[}\hyperref[ref:45]{45}, ecs. (1) a (3){]}. Con \(\lambda=a-1\) y \(\bar\lambda=b-1\) se recupera \(N=2(a+b)\).
+
+Si el rojo es desconectado e irregular, dos vértices de componentes distintas tienen grados que suman \(N-b-1\), por la cuenta de vecinos azules comunes. Hay exactamente dos componentes, cada una regular, pues una tercera igualaría todos los grados. Escribamos \(r<k\) para esos grados. Dos no adyacentes en la componente de grado \(j\) tienen \(2j-r-k\) vecinos rojos comunes. Para \(j=r\) esto sería negativo, luego la componente menor es completa y \(r=a\) o \(r=0\). En la de grado \(k\) hay \(k+b\) vértices. Contar caminos de longitud dos hacia los no vecinos da \(k(k-a)=(b-1)(k-r)\). Resulta \(k=b-1\) si \(r=a\), o \(k=a+b-1\) si \(r=0\). En ambos casos \(N=a+2b\). El intercambio de colores da \(2a+b\). La figura 1 ilustra la clasificación cuando \(a=b=1\).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[redarc/.style={draw=RedEdge,line width=1.15pt},bluearc/.style={draw=BlueEdge,dash pattern=on 3pt off 2pt,line width=0.95pt},point/.style={draw=Ink,fill=white,circle,minimum size=16pt,inner sep=0pt,font=\small}]
+\begin{scope}[xshift=-50mm]
+\foreach \i/\d in {0/0,1/2,2/0}{\coordinate (a\i) at ({90-\i*120}:1.5);}
+\draw[bluearc] (a0)--(a2);\draw[redarc] (a0)--(a1)--(a2);
+\foreach \i/\d in {0/0,1/2,2/0}{\node[point] at (a\i) {$\d$};}
+\node at (0,-2.05) {$N=2a+b$};
+\end{scope}
+\begin{scope}
+\foreach \i in {0,...,3}{\coordinate (a\i) at ({135-\i*90}:1.5);}
+\draw[bluearc] (a2)--(a0)--(a3)--(a1);\draw[redarc] (a0)--(a1)--(a2)--(a3);
+\foreach \i/\d in {0/-1,1/1,2/1,3/-1}{\node[point] at (a\i) {$\d$};}
+\node at (0,-2.05) {$N=2(a+b)$};
+\end{scope}
+\begin{scope}[xshift=50mm]
+\foreach \i in {0,...,4}{\coordinate (a\i) at ({90-\i*72}:1.5);}
+\draw[bluearc] (a0)--(a2)--(a4)--(a1)--(a3)--cycle;
+\draw[redarc] (a0)--(a1)--(a2)--(a3)--(a4)--cycle;
+\foreach \i in {0,...,4}{\node[point] at (a\i) {$0$};}
+\node at (0,-2.05) {$N=5$ \, regular};
+\end{scope}
+\end{tikzpicture}\par\smallskip
+\raggedright\small\textbf{Figura 1.} Tres coloraciones perfectas para $a=b=1$. El número de cada vértice indica $\delta_x$. El trazo continuo es rojo y el discontinuo es azul. La figura de cuatro puntos tiene $T^2=4I$.
+\end{minipage}
+\end{center}
+
+\seccion{5. El balance y las coloraciones casi perfectas}\label{el-balance-y-las-coloraciones-casi-perfectas}
+
+Al sumar todas las entradas de (6) se obtiene, para toda coloración con \(N\ge1\), \[N\big(d^2-3(c-1)(N-1)\big)=\sum_x(3\delta_x-2d)^2+24\sum_{x<z}u_{xz}.\tag{9}\]
+
+El balance es el teorema 1(1) de Ardila {[}\hyperref[ref:5]{5}{]} escrito con \(\delta\). Para coloraciones que evitan ambos libros también aparece en {[}\hyperref[ref:44]{44}, ec. (1){]}, donde \(3y_x+d=3\delta_x-2d\). Del balance se deducen la cota clásica \(3(c-1)(N-1)\le d^2\) para las coloraciones que evitan los dos libros {[}\hyperref[ref:1]{1}, \hyperref[ref:8]{8}{]} y, con \(c=1\) y \(d\le3\), que todas ellas son perfectas {[}\hyperref[ref:5]{5}, teorema 1{]}.
+
+En el nivel \(c=0\), donde están las 65 coloraciones de {[}\hyperref[ref:20]{20}{]}, (9) mide cuánto falta para la perfección. El déficit medio por arista cumple \[\frac{2}{N(N-1)}\sum_{x<z}u_{xz}\ \le\ \frac14+\frac{d^2}{12(N-1)}.\tag{10}\]
+
+Si \(d\) es pequeño frente a \(\sqrt N\), a una coloración de \(2(a+b)\) puntos que evita los dos libros le falta, en promedio, como máximo \(\frac14+o(1)\) páginas por arista.
+
+\seccion{6. El exceso y las dos conjeturas}\label{el-exceso-y-las-dos-conjeturas}
+
+\begin{auxresult}{4}\phantomsection\label{thm:4}
+Sea una coloración perfecta con exceso \(c\ge1\). Entonces \(\delta_x=t\) es constante y \[(c-1)(N-1)=t^2-(2t-d)^2.\tag{11}\] En particular, \((c-1)(N-1)\le t^2\), con igualdad si y sólo si \(d=2t\).
+\end{auxresult}
+
+\emph{Demostración.} Por el teorema 3 la coloración es regular. El vector de unos es vector propio de \(T\) con valor \(2t-d\). Al aplicarle (7) se obtiene \((2t-d)^2=N-1+c+t^2-cN\). \(\square\)
+
+La fórmula (11) es también el caso regular y sin déficit de (9). Si \(\theta\ge0>\tau\) son los dos valores propios restringidos del grafo rojo, entonces \(\theta+\tau=-(1+t)\) y \[c-1=(2\theta+1)(2|\tau|-1)-N.\tag{12}\]
+
+La igualdad resulta de (7) y de las identidades de {[}\hyperref[ref:14]{14}, §1.1{]}.
+
+\textbf{El caso \(c=1\).} La fórmula (11) da \(t=d\) o \(t=d/3\). Son las dos clases de Ardila para grafos fuertemente regulares. Con ellas demostró que, para cada \(d\ne3\) con \(d\ge1\), hay un número finito {[}\hyperref[ref:6]{6}, teorema 2{]}. El teorema 3 quita la hipótesis de regularidad. En forma explícita, una coloración perfecta con \(c=1\) y \(d\notin\{0,3\}\) cumple \(N\le\big(d(d^2+1)\big)^2\).
+
+\begin{auxresult}{5}\phantomsection\label{thm:5}
+La conjetura 2 es verdadera si y sólo si existe una constante que acota superiormente el exceso \(N-2(a+b)\) de todas las coloraciones perfectas, para todo \(1\le a\le b\).
+\end{auxresult}
+
+\emph{Demostración.} Partimos de la correspondencia de Faudree, Rousseau y Sheehan {[}\hyperref[ref:2]{2}, pp. 221--222{]}. Sea un grafo fuertemente regular no trivial \((N,k,\lambda,\mu)\). Al pintar de rojo sus aristas se obtiene una coloración perfecta para \(a=\lambda+1\) y \(b=N-1-2k+\mu\). Si \(a>b\), se intercambian los colores y el exceso no cambia. Un cálculo directo da \[2(s+q)-N=c-2.\tag{13}\] Si el exceso está acotado superiormente, la conjetura 2 es verdadera. Recíprocamente, una coloración perfecta con \(c\ge1\) viene, por el teorema 3, de un grafo fuertemente regular, y las que tienen \(c\le0\) ya cumplen la cota. \(\square\)
+
+La conjetura 1 equivale a una cota superior uniforme del exceso de todas las coloraciones que evitan los dos libros. La conjetura 2 equivale a esa misma cota restringida a las coloraciones perfectas.
+
+\textbf{Ejemplos.} En las tablas de Brouwer {[}\hyperref[ref:15]{15}{]} figuran los grafos de parámetros \((243,110,37,60)\) y \((253,112,36,60)\), ambos de exceso 3. El juego de orden 676 de la tabla 1 figura con existencia sin decidir.
+
+\seccion{7. Parámetros con exceso no acotado}\label{paruxe1metros-con-exceso-no-acotado}
+
+La igualdad \(d=2t\) del teorema 4 satura la cota \((c-1)(N-1)\le t^2\). En ese caso las filas de \(T\) suman cero. El grafo de 243 puntos de {[}\hyperref[ref:15]{15}{]} es de este tipo, con \(t=22\) y \(d=44\).
+
+Sea \(c\ge2\). Se definen dos sucesiones de enteros con \((v_0,w_0)=(1,1)\), \((v_1,w_1)=(4c-3,\,4c-1)\) y la misma recurrencia \[x_{n+1}=(4c-2)\,x_n-x_{n-1}.\tag{14}\]
+
+Una manera de generar las dos sucesiones es iterar desde \((1,1)\) la transformación \[v'=(2c-1)v+2(c-1)w,\qquad w'=2cv+(2c-1)w.\] La matriz de la transformación tiene determinante 1 y traza \(4c-2\), por lo que ambas coordenadas satisfacen (14). La primera iteración da el par indicado. Las coordenadas son impares y estrictamente crecientes. Al expandir los cuadrados se ve que la transformación conserva la forma \(cv^2-(c-1)w^2\). Por tanto \[c\,v_n^2-(c-1)\,w_n^2=1.\tag{15}\]
+
+\begin{result}{6}{Parámetros para todo exceso}\phantomsection\label{thm:6}
+Sean \(c\ge2\) y \(n\ge1\) enteros, con \((c,n)\ne(2,1)\). Sean \(v=v_n\), \(w=w_n\), \(t=(c-1)w\) y \[N=c\,v^2,\qquad k=\frac{N-1-t}2,\qquad\mu=\frac{N-c}4,\qquad\lambda=\mu-t-1.\tag{16}\] Estos parámetros cumplen \(k(k-\lambda-1)=(N-k-1)\mu\), tienen valores propios enteros con multiplicidades enteras, y satisfacen las dos condiciones de Krein y la cota absoluta. Les corresponden \(a=\mu-t\), \(b=\mu+t\) y exceso exactamente \(c\). Para cada \(c\) fijo, los órdenes \(N\) crecen sin cota al aumentar \(n\).
+
+La existencia de un grafo fuertemente regular con estos parámetros equivale a la existencia de una matriz \(T\) simétrica, con \(t\) en la diagonal, \(\pm1\) fuera de ella, filas de suma cero y \[T^2=c\,(N\,I-J).\tag{17}\]
+\end{result}
+
+\emph{Demostración.} Sea \(z=cv\). De (15), \(N-1=(c-1)w^2\), \(z^2=cN\) y \(z^2-t^2=N+c-1\). Los números (16) son enteros porque \(v\) y \(w\) son impares. Se tiene \(\mu=\frac{(c-1)(w^2-1)}4,\qquad k=\frac{(c-1)w(w-1)}2,\qquad k-\mu=\frac{(c-1)(w-1)^2}4.\) Como \(w\ge7\), se cumple \(\mu-t>0\), luego \(\lambda\ge0\) y \(0<\mu<k<N-1\). Las igualdades \(k-\lambda-1=(c-1)(w+1)^2/4\) y \(N-k-1=(c-1)w(w+1)/2\) dan \(k(k-\lambda-1)=(N-k-1)\mu\). Los valores propios formales son \[\theta=\frac{z-t-1}2,\qquad\tau=-\frac{z+t+1}2\tag{18}\] enteros porque \(z-t\equiv c-(c-1)\pmod2\). En efecto, \(\theta+\tau=-1-t=\lambda-\mu\) y \(\theta\tau=\mu-k\). Sus multiplicidades son \(f=\frac12(v(z+t)-1)\) y \(g=\frac12(v(z-t)-1)\), enteras y con \(f+g=N-1\) y \(k+f\theta+g\tau=0\). Además \(2(a+b)=4\mu=N-c\) y \(d=2t\). Por (2), las filas de \(T\) suman cero. La diagonal de (7) vale \(N-1+t^2=z^2-c=c(N-1)\), y con eso (7) es (17). Recíprocamente, una matriz como la del enunciado define una coloración con \(y_x=-t\), y (17) es (7) para estos \(a\) y \(b\).
+
+\emph{Condiciones de Krein.} Son \((\theta+1)(k+\theta+2\theta\tau)\le(k+\theta)(\tau+1)^2\) y la que resulta de intercambiar \(\theta\) y \(\tau\). De \(k+2\theta\tau=(c-1)(w-1)/2\) se deducen \(k+\theta+2\theta\tau=(z-c)/2\) y \(k+\tau+2\theta\tau=-(z+c)/2\). Con (15) y (18), el lado derecho menos el izquierdo es, en cada una, \[\tfrac18\,c^2v(v-1)\,(4f-v^2-3)\qquad\text{y}\qquad\tfrac18\,c^2v(v+1)\,(4g-v^2-3).\tag{19}\] Como \(f>g\), basta ver que \(4g-v^2-3\ge0\). Se tiene \(4g-v^2-3=v\,(2(z-t)-v)-5\). De \(z^2-t^2>cv^2\) y \(z+t<2cv\) sale \(z-t>\frac v2\). Entonces \(2(z-t)-v\) es un entero positivo y \(4g-v^2-3\ge v-5\), que es positivo porque \(v\ge9\) en todos los casos del enunciado.
+
+\emph{Cota absoluta.} Es \(N\le\frac12g(g+3)\). Como \(f>g\), basta con \(g\). Por lo anterior, \(4g\ge v^2+v-2\). Además \(v\ge4c-3\), es decir, \(N=cv^2\le\frac14v^2(v+3)\). Basta entonces que \((v^2+v-2)(v^2+v+10)\ge8v^2(v+3)\), o sea, \(v^4-6v^3-15v^2+8v-20\ge0\), que vale para \(v\ge9\) pues \(v^2-6v-15\ge12\). \(\square\)
+
+Con \(c=2\) y \(n=1\) quedan los parámetros \((50,21,4,12)\), que la cota absoluta descarta. La tabla 1 da los primeros casos.
+
+{\def\LTcaptype{none} % do not increment counter
+\small\renewcommand{\arraystretch}{1.12}\begin{longtable}{@{}rrrrrrrrl@{}}
+\toprule\noalign{}
+\(c\) & \(n\) & \(N\) & \(k\) & \(\lambda\) & \(\mu\) & \(a\) & \(b\) & Grafo \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 1 & 243 & 110 & 37 & 60 & 38 & 82 & existe {[}\hyperref[ref:15]{15}{]} \\
+4 & 1 & 676 & 315 & 122 & 168 & 123 & 213 & abierto {[}\hyperref[ref:15]{15}{]} \\
+5 & 1 & 1.445 & 684 & 283 & 360 & 284 & 436 & no lo sabemos \\
+2 & 2 & 1.682 & 820 & 378 & 420 & 379 & 461 & no lo sabemos \\
+6 & 1 & 2.646 & 1.265 & 544 & 660 & 545 & 775 & no lo sabemos \\
+\end{longtable}
+}
+
+\small\textbf{Tabla 1.} Primeros juegos de parámetros del teorema 6, ordenados por \(N\).\par\normalsize
+
+\textbf{Consecuencia.} Las condiciones de integralidad, las de Krein y la cota absoluta no implican la conjetura 2, porque admiten parámetros con cualquier exceso. Con \(c=1\) y \(t=0\), la ecuación (17) es la de los grafos de conferencia, como los de Paley. Si hubiera grafos con los parámetros (16) para infinitos valores de \(c\), serían falsas la conjetura 2 y, con ella, la 1. Si las conjeturas son ciertas, sólo un número finito de valores de \(c\) puede tener grafos, y las tres condiciones consideradas no bastan para explicarlo. Plummer estudió otra familia de parámetros, obtenida también de una ecuación de Pell, que cumple esas condiciones, y demostró que no tiene grafos {[}\hyperref[ref:16]{16}, teorema 1.4{]}.
+
+\textbf{Dos filtros adicionales.} Aplicamos la desigualdad de Plummer {[}\hyperref[ref:16]{16}, teorema 1.1{]} con aritmética exacta a \(2\le c\le120\), \(1\le n\le6\), excluido \((2,1)\). En los 713 casos, el programa del anexo examina los dos espacios propios y en cada uno los cinco extremos de los intervalos donde los signos son fijos. Ninguno queda descartado. La comprobación es finita.
+
+Para la congruencia de Kovaľ {[}\hyperref[ref:24]{24}, corolario 4.1{]}, el argumento vale en toda la familia. Si \(\rho\) es \(\theta\) o \(\tau\), se tiene \(k-\rho=z(v\mp1)/2\) y \(N=zv\). Como \(v\) es impar, \(\gcd(v,(v\mp1)/2)=1\). Así \(\gcd(N,k-\rho)=z\) y el nivel \(\ell\) del corolario vale \(N\). Si \(c\) es par, \(\ell\) también y el corolario no se aplica. Para \(c\) impar las dos multiplicidades \(m=(c-1)w(w\pm v)/2\) son pares y, si \(c\equiv1\pmod4\), ambas son múltiplos de cuatro. Como \(N\equiv c\pmod4\), la elección \(\Delta=N^{m/2}\) cumple \(\Delta\equiv(-1)^{m/2}\pmod4\) y todos sus divisores primos dividen \(\ell\). Así la congruencia no excluye estos parámetros. Queda por estudiar el alcance del teorema 3.1 completo de {[}\hyperref[ref:24]{24}{]}. Para \(n=1\), \(c\) es del orden de \(N^{1/3}\), en consonancia con la cota asintótica de {[}\hyperref[ref:4]{4}{]}.
+
+\seccion{8. Cotas cuantitativas de cuasialeatoriedad}\label{las-coloraciones-cercanas-al-muxe1ximo-son-casi-aleatorias}
+
+Por el teorema 1, en una coloración de \(N\ge2(a+b)\) puntos que evita los dos libros, dos filas distintas de \(T\) tienen producto interno negativo o nulo. Esa condición, junto con el control de \(d\) del teorema siguiente, obliga a que los valores propios sean pequeños. Lo mismo vale, con una pérdida medida, si a \(N\) le faltan \(s\) puntos para llegar a ese nivel.
+
+\begin{result}{7}{Tres cotas cuantitativas}\phantomsection\label{thm:7}
+Sean \(s\ge0\) un entero y \(N\ge2\), con \(N\ge2(a+b)-s\), \(s\le N\) y \(d^2\le(s+1)N\). Sea \(M=(s+1)N\). Toda coloración de \(K_N\) que evita el libro rojo \(B_a\) y el libro azul \(B_b\) satisface las tres cotas siguientes.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\delta_x^2\le6\,M\) en todo punto \(x\).
+\item
+  \(|Tv|^2\le14\,M\,|v|^2\) para todo vector real \(v\).
+\item
+  entre dos conjuntos disjuntos \(X\) e \(Y\), el número de aristas rojas y el de azules difieren a lo más en \(\sqrt{7\,M\,|X||Y|}\).
+\end{enumerate}
+\end{result}
+
+\emph{Demostración.} Por el teorema 1, \((T^2)_{xz}\le s\) si \(x\ne z\). Sea \(D_x=(T^2)_{xx}=N-1+\delta_x^2\). La demostración no usa \(a\le b\) y vale también con \(d\) negativo.
+
+\emph{Primer paso. Filas casi obtusas.} Para todo vector real \(v\), \[|Tv|^2\le2\sum_xD_xv_x^2+2s\Big(\sum_x|v_x|\Big)^2.\tag{20}\] En efecto, sea \(w_x=|v_x|\). Si \(x\ne z\), los números \(s-(T^2)_{xz}\) y \(v_xv_z+w_xw_z\) no son negativos, y por eso \((T^2)_{xz}(v_xv_z+w_xw_z)\le s(v_xv_z+w_xw_z)\le2s\,w_xw_z\). Al sumar sobre los pares de puntos distintos y añadir los términos de la diagonal, que valen \(2D_xv_x^2\), el lado izquierdo es \(|Tv|^2+|Tw|^2\), y \(|Tw|^2\ge0\). Si \(v\ge0\), se puede sumar \((T^2)_{xz}v_xv_z\le s\,v_xv_z\) directamente, y (20) vale sin los dos factores 2.
+
+Para \(s=0\), el mismo factor 2 aparece en el argumento de Perron y Frobenius con que Naszódi y Polyanskii demuestran el teorema de Rankin sobre vectores que forman ángulos no agudos {[}\hyperref[ref:33]{33}, teorema 6{]}.
+
+\emph{Segundo paso. Los grados, uno por uno.} Sea \(x\) un punto. Al intercambiar los dos colores y los papeles de \(a\) y \(b\), cambian de signo \(T\), \(d\) e \(y_x\), y las hipótesis se conservan. Se puede suponer entonces \(y=y_x\ge0\). Sean \(n=N-1\), \(t=\delta_x=y+d\) y \(k=\frac12(n+y)\), el número de vecinos rojos de \(x\). Sea \(\sigma\) el vector con \(\sigma_z=S_{zx}\), y sea \(\omega\) el vector que vale 1 fuera de \(x\) y 0 en \(x\). Es \(\omega_z=|\sigma_z|\). La columna \(x\) de \(T\) es \(\sigma\) más \(t\) en el lugar \(x\). Con eso y con (2), \[(T\sigma)_z=(T^2)_{zx}-S_{zx}\,t,\qquad(T\omega)_z=2\delta_z-d-S_{zx}\qquad(z\ne x)\tag{21}\] y además \((T\sigma)_x=n\) y \((T\omega)_x=y\). La cuenta del primer paso, hecha con \(\sigma\) y \(\omega\), da \(|T\sigma|^2+|T\omega|^2\le2\sum_{z\ne x}D_z+s\,(y^2+n^2-2n)\), porque la suma de \(\sigma_z\sigma_w+\omega_z\omega_w\) sobre los pares de puntos distintos es \(y^2+n^2-2n\). Por (21), \(|T\omega|^2=y^2+\sum_{z\ne x}(2\delta_z-d-S_{zx})^2\). Para todo par de números, \(2\delta^2-(2\delta-g)^2\le g^2\). Con \(g=d+S_{zx}\) y \(\sum_{z\ne x}(d+S_{zx})^2=nd^2+2dy+n\) resulta \(|T\sigma|^2\le n^2+n(M-3s)+Nd^2+sy^2-(y-d)^2\). Si \(t\ge s\), cada vecino rojo \(z\) de \(x\) tiene \((T\sigma)_z\le s-t\le0\), por (21), y entonces \(|T\sigma|^2\ge n^2+k(t-s)^2\). Como \(0\le y\le n\), es \(sy^2\le yM\), y queda \[k\,(t-s)^2\le n(M-3s)+Nd^2+s\,y^2-(y-d)^2\le2kM+Nd^2\qquad(t\ge s).\tag{22}\]
+
+De (22) sale \(t^2\le6M\). Si \(t<0\), es \(|t|\le|d|\) y \(t^2\le M\). Si \(0\le t<s\), es \(t^2<s^2\le M\). Si \(y^2\le2M\), es \(t^2\le2y^2+2d^2\le6M\). Queda el caso \(t\ge s\) e \(y^2>2M\). Sea \(\eta=(y-1)/N\), con \(0<\eta<1\). Entonces \(2k=N(1+\eta)\) y, por (22) y \(d^2\le M\), \((t-s)^2\le\big(2+\frac2{1+\eta}\big)M\). Además \(y^2>2(s+1)N\ge(s+1)^2\), luego \(y\ge s+1\) y \((s+1)(y-1)\ge sy\). Al elevar al cuadrado, \((s+1)^2(y-1)^2\ge s^2y^2\ge2(s+1)Ns^2\), es decir, \(s^2\le\frac12\eta^2M\). Como \(10\,t^2\le35\,s^2+14\,(t-s)^2\), resulta \(t^2\le\big(\frac74\eta^2+\frac{14}5+\frac{14}{5(1+\eta)}\big)M\le6M\), porque el paréntesis es una función convexa de \(\eta\) que vale \(5{,}6\) en \(\eta=0\) y \(5{,}95\) en \(\eta=1\).
+
+\emph{Tercer paso.} La parte 1 es el segundo paso. La parte 2 sale de (20), la parte 1 y \((\sum|v_x|)^2\le N|v|^2\), porque \(2(N+6M)+2sN=14M\). Para la parte 3, sean \(\chi_X\) y \(\chi_Y\) los vectores que valen 1 en el conjunto y 0 fuera. La diferencia buscada es \(\chi_X\cdot T\chi_Y\). Su cuadrado es a lo más \(|X|\,|T\chi_Y|^2\), y el primer paso, con \(\chi_Y\ge0\), da \(|T\chi_Y|^2\le(N+6M)|Y|+s|Y|^2\le7\,M\,|Y|\). \(\square\)
+
+\textbf{Orden de las cotas de norma y corte.} Si \(s=0\), cualquier vector de la base canónica \(e_x\) cumple \(|Te_x|^2=N-1+\delta_x^2\ge N-1\). Para el corte, sea \(X=\{x\}\) y sea \(Y\) el conjunto de vecinos de \(x\) de su color mayoritario. La diferencia es \(|Y|\ge(N-1)/2\), de modo que su cociente con la cota de la parte 3 es al menos \(\sqrt{(N-1)/(14N)}\). Hay ejemplos evitantes de órdenes arbitrariamente grandes con \(s=0\). El teorema 2 de {[}\hyperref[ref:28]{28}{]} los proporciona para \(a=n-1\), \(b=n\), \(N=2q\), con \(q=2n-1\) una potencia de primo congruente con 1 módulo 4. Estos mismos ejemplos sirven con una pérdida acotada para \(1\le s\le13\).
+
+Para obtener dos conjuntos grandes damos una construcción explícita. Sean \(q\) impar el orden de un plano afín, por ejemplo una potencia de primo impar, y \(r\) un número par con \(2\le r\le q-1\). Se reparten signos entre las \(q+1\) direcciones del plano, con suma \(r\), y se define la matriz \(A\) de sus \(q^2\) puntos. Tomamos \(A_{xx}=0\) y asignamos a \(A_{xz}\), para \(x\ne z\), el signo de la dirección de la recta \(xz\). Como dos rectas de direcciones distintas se cortan en un punto, \[A^2=(q^2-r^2)\,I+(r^2-1)\,J-2r\,A.\tag{23}\] Se toman dos copias del plano. En la coloración de \(N=2q^2\) puntos que resulta, \(S\) tiene el bloque \(A\) en cada copia y el bloque \(I-A\) entre las dos. En ella \(y_x=1\) en todo punto y, con \(a=b\), es \(T=S+I\). Por (23), las entradas de \(T^2\) fuera de la diagonal valen \(2(r^2-1)\pm4r\) dentro de una copia, \(-2(r^2-1)\pm4r\) entre las dos y \(4-2q^2\) entre un punto y su copia. La mayor es \(s_r=2(r^2+2r-1)\le N\). Tomemos primero \(s=s_r\). Por el teorema 1, la coloración evita los dos libros \(B_a\) con \(a=b=\frac14(N+s)\), y \(N=2(a+b)-s\). Entre las dos copias hay \(q^2(r(q-1)-1)\) aristas azules más que rojas. La cota de la parte 3 es ahí \(\sqrt{7(s+1)N}\,q^2\le\sqrt{28}\,(r+1)\,q^3\), y el cociente entre las dos cantidades es al menos \(1/(3\sqrt{28})>0{,}06\). Con \(s\) proporcional a \(N\) da el mismo orden una coloración al azar de dos mitades, con una densidad dentro de cada mitad y otra entre las dos, como la que Conlon, Fox y Sudakov usan con otro fin {[}\hyperref[ref:32]{32}, sección 4{]}.
+
+Los valores exactos de \(s_r\) son \(14,46,94,\ldots,N-4\). Para \textbf{cada} entero \(14\le s\le N\) se puede conservar la coloración del mayor \(r\) admisible con \(s_r\le s\), tomando \(a=b=(N+s_r)/4\). Entonces \(N\ge 2(a+b)-s\). Si \(r<q-1\), se cumple \[s+1\le s_{r+2}+1\le4(s_r+1),\qquad 4(s_r+1)-(s_{r+2}+1)=6r^2+4r-19>0.\] Si \(r=q-1\) se usa \(N+1\le4(N-3)\). La cota del corte aumenta a lo más por un factor 2 y el cociente permanece por encima de \(1/(6\sqrt{28})\). La norma de operador es al menos la diferencia del corte dividida por \(\sqrt{|X||Y|}\). Esta familia existe para órdenes arbitrariamente grandes, pues hay primos impares arbitrariamente grandes. Así se obtiene el orden de ambas cotas. El argumento no fija los valores óptimos de las constantes 14 y 7.
+
+La parte 1 tiene el orden justo cuando \(s\) es proporcional a \(N\). En el grafo de Paley de \(q\) puntos, con \(a=\frac14(q-1)\) y \(b=a+j\) para \(1\le j\le 2a+1\), se tiene \(y_x=0\), \(s=2j-1\) y \(\delta_x=j\), de modo que \(\delta_x^2=\frac{j}{2q}M\). No sabemos si tiene el orden justo cuando \(s\) es pequeño frente a \(N\). La restricción sobre \(d\) es necesaria. Si las aristas rojas forman el grafo bipartito completo \(K_{m,m}\), con \(a=1\), \(b=m-1\) y \(s=0\), todas las aristas entre las dos mitades son rojas y la parte 3 falla si \(m>14\).
+
+En el anexo se demuestra (23) a partir de los axiomas de incidencia de un plano afín y se concreta la construcción sobre cuerpos finitos de orden impar.
+
+\textbf{Relación con lo conocido.} Nikiforov, Rousseau y Schelp {[}\hyperref[ref:25]{25}{]} establecieron la cuasialeatoriedad cualitativa en el caso diagonal. Conlon, Fox y Wigderson trataron libros con base \(K_k\) para \(k\ge2\) en el caso diagonal {[}\hyperref[ref:26]{26}{]} y para \(k\) suficientemente grande en función de la densidad en el caso de dos tamaños {[}\hyperref[ref:27]{27}{]}. Chung, Graham y Wilson {[}\hyperref[ref:31]{31}{]} relacionaron las condiciones espectrales y de distribución de aristas en el límite. Thomason {[}\hyperref[ref:29]{29}, teorema 2.4{]} obtuvo estimaciones cuantitativas a partir de un grado mínimo y una cota para los vecinos comunes de todo par. Aquí cada arista limita los vecinos comunes sólo en su propio color. El teorema 7 da simultáneamente cotas finitas para cada grado ajustado, la norma de \(T\) y la diferencia entre colores de cada corte.
+
+\textbf{Qué dice de las soluciones.} Con \(d\) fijo, en una coloración de \(2(a+b)\) puntos que evita los dos libros, la diferencia entre las aristas rojas y las azules que van de \(X\) a \(Y\) es pequeña frente a \(|X||Y|\) en cuanto \(|X||Y|/N\) es grande. Su mayor valor propio, en valor absoluto, es del menor orden posible. En las 65 coloraciones de {[}\hyperref[ref:20]{20}{]}, el mayor valor propio de \(T\) está entre \(1{,}06\sqrt N\) y \(1{,}30\sqrt N\).
+
+\seccion{9. El déficit como red de resortes}\label{el-duxe9ficit-como-red-de-resortes}
+
+El teorema 7 acota por arriba los valores propios de \(T\). En el nivel \(N=2(a+b)\), cuando todas las filas de \(T\) suman \(1\) o todas suman \(-1\), se puede decir también qué ocurre cerca del cero, y la respuesta depende sólo de las aristas con déficit.
+
+\begin{auxresult}{8}\phantomsection\label{thm:8}
+Sea \(r_x=\sum_z(T^2)_{xz}\). En toda coloración de \(K_N\) y para todo vector real \(v\), \[|Tv|^2=\sum_xr_x\,v_x^2+\sum_{x<z}(c+4u_{xz})(v_x-v_z)^2.\tag{24}\]
+\end{auxresult}
+
+\emph{Demostración.} Es \(|Tv|^2=\sum_{x,z}(T^2)_{xz}v_xv_z\). Se escribe \(2v_xv_z=v_x^2+v_z^2-(v_x-v_z)^2\) y se usa (4). \(\square\)
+
+La escritura de una forma cuadrática mediante diferencias y un término diagonal es clásica {[}\hyperref[ref:38]{38}, ec. (2){]}. Aquí se aplica a (4).
+
+Una coloración es \textbf{equilibrada} si \(N=2(a+b)\) y todas las filas de \(T\) suman un mismo número \(\rho\), igual a \(1\) o a \(-1\). Por (2), el grafo rojo es entonces regular, \(\delta_x=\frac12(d+\rho)\) y \(d\) es impar. Como \(N\) es par, \(y_x\) es impar, y por lo tanto \(\delta_x=y_x+d\) es par. Si \(b=a+1\), esto obliga a \(\rho=-1\) y \(\delta_x=0\), de modo que \(T=S\).
+
+Sea \(L\) la matriz laplaciana de los déficits. Tiene \(L_{xz}=-u_{xz}\) si \(x\ne z\), y sus filas suman cero. En una coloración equilibrada \(c=0\) y \(r_x=\rho^2=1\), y (24) queda \[|Tv|^2=|v|^2+4\sum_{x<z}u_{xz}(v_x-v_z)^2,\qquad\text{es decir,}\qquad T^2=I+4L.\tag{25}\]
+
+Para \(b=a+1\), (25) se deduce de {[}\hyperref[ref:28]{28}, lema 7{]} y coincide con el certificado regular de Ursin {[}\hyperref[ref:36]{36}, lema 2.1{]}. En su notación, \(k=a\), \(N=4k+2\) y la matriz \(F\) de déficits tiene suma de fila \(k\). Por ello \(L=kI-F\) y \(S^2=(N-1)I-4F=I+4L\). El caso de déficits binarios figura también en el cuaderno de Station {[}\hyperref[ref:39]{39}{]}. La deducción anterior admite cualquier diferencia de tamaños compatible con el equilibrio.
+
+La suma de (25) es la energía de una red de resortes en que cada arista une sus extremos con una rigidez proporcional a su déficit. Si la coloración evita los dos libros, ningún déficit es negativo y se obtienen dos consecuencias. La primera es que \(T\) no tiene valores propios entre \(-1\) y \(1\), sin contar los extremos. La segunda es que \(|Tv|=|v|\) sólo cuando \(v\) es constante en cada \textbf{pieza}, donde las piezas son las componentes conexas del grafo de las aristas con déficit positivo. Si la coloración equilibrada evita los dos libros, el número de piezas es la suma de las multiplicidades de \(1\) y de \(-1\) como valores propios de \(T\). En efecto, los vectores constantes en cada pieza forman un espacio de dimensión igual al número de piezas. Ese espacio es el núcleo de \(L\), que por (25) es el subespacio fijo de \(T^2\). Como \(T\) es simétrica, sus espacios propios de valores \(1\) y \(-1\) lo descomponen en suma directa.
+
+Sean \(X\) un conjunto de puntos, \(\chi_X\) el vector que vale 1 en \(X\) y 0 fuera, y \(z=T\chi_X\). Como los números \(z_x\) suman \(\rho\,|X|\), (25) da \[\sum_xz_x(z_x-\rho)=4\sum_{x\in X,\;w\notin X}u_{xw}.\tag{26}\]
+
+En (26) usamos sólo el equilibrio. Para identificar uniones de piezas con cortes de déficit cero usaremos además que se evitan ambos libros, pues los déficits de aristas distintas son entonces no negativos.
+
+\begin{result}{9}{Componentes del déficit}\phantomsection\label{thm:9}
+Consideremos una coloración equilibrada que evita los dos libros. Sea \(X\) una unión de piezas. Entonces \(|X|\) es par y \(T\chi_X=\rho\,\chi_X\), o bien \(|X|=a+b\), que es impar, y \(T\chi_X=\rho\,(\mathbf 1-\chi_X)\). En consecuencia, se cumple una de las siguientes tres condiciones.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  hay una sola pieza.
+\item
+  hay varias piezas, todas con un número par de puntos.
+\item
+  hay exactamente dos piezas de igual orden impar \(a+b\).
+\end{enumerate}
+
+Si \(b=a+1\), la condición 3 sólo es posible cuando \(a\) es par.
+\end{result}
+
+\emph{Demostración.} Sea \(z=T\chi_X\). Entre \(X\) y su complemento no hay déficit, y el lado derecho de (26) es cero. Los \(z_x\) son enteros y \(\rho=\pm1\), así que ningún sumando de la izquierda es negativo. Luego cada \(z_x\) vale \(0\) o \(\rho\). Como \(\delta_x\) es par, \(z_x\) tiene la paridad de \(|X|-1\) si \(x\in X\) y la de \(|X|\) si \(x\notin X\). Si \(|X|\) es par, \(z\) vale \(\rho\) en \(X\) y \(0\) fuera. Si \(|X|\) es impar, \(z\) vale \(0\) en \(X\) y \(\rho\) fuera. Al sumar, \(\rho\,|X|=\rho\,(N-|X|)\) y \(|X|=a+b\), que es impar porque \(d\) lo es.
+
+Si alguna pieza tiene un número impar de puntos, tiene \(a+b\). Las demás suman también \(a+b\), que es impar. Una de ellas es impar, tiene \(a+b\) puntos y es, por lo tanto, la única. Es la condición 3.
+
+Por último, sea \(b=a+1\) y sea \(X\) una de las dos mitades. Como \(\delta_x=0\) y \(z\) se anula en \(X\), cada punto de \(X\) tiene dentro de \(X\) tantas aristas rojas como azules, es decir, \(a\) rojas. El producto \(a\,|X|\) es el doble del número de aristas rojas de \(X\), y \(|X|\) es impar. Luego \(a\) es par. \(\square\)
+
+La última afirmación se deduce también de la congruencia del determinante de una matriz de Seidel {[}\hyperref[ref:40]{40}, corolario 3.6{]}, y para dos bloques circulantes complementarios de grado \(a\) está en {[}\hyperref[ref:37]{37}, introducción{]}.
+
+Las tres condiciones se dan. Hay 1.270.080 coloraciones de 10 puntos rotulados que evitan el libro rojo \(B_2\) y el azul \(B_3\), y 589.680 son equilibradas. En 362.880 las piezas tienen 5 y 5 puntos y en 226.800, 2 y 8. Con \(a=4\) y \(b=5\) hay coloraciones de 18 puntos con una sola pieza. En los casos que revisamos, las construcciones de Chung y Wesley dan dos mitades en {[}\hyperref[ref:28]{28}, teorema 2{]} y piezas pares en {[}\hyperref[ref:28]{28}, teoremas 3 y 5{]}. De las 65 coloraciones de {[}\hyperref[ref:20]{20}{]}, cuatro son equilibradas, de 258, 290, 322 y 434 puntos, y las cuatro se parten en dos mitades.
+
+\begin{result}{10}{Simetría entre las dos mitades}\phantomsection\label{thm:10}
+En la condición 3 del teorema 9, sean \(P\) y \(R\) los bloques de \(T\) en las dos mitades, \(Q\) el bloque entre ellas y \(L_1\), \(L_2\) los bloques de \(L\). Entonces \[PQ=-QR,\qquad L_1Q=QL_2.\tag{27}\] Si el rango de \(Q\) es al menos \(a+b-2\), \(P\) y \(-R\) tienen los mismos valores propios, con sus multiplicidades, y \(L_1\) y \(L_2\) también. En ese caso \(b=a+1\).
+\end{result}
+
+\emph{Demostración.} Entre las mitades no hay déficit, y el bloque correspondiente de (25) es \(PQ+QR=0\). Los otros dos son \(P^2+QQ^{\mathsf T}=I+4L_1\) y \(Q^{\mathsf T}Q+R^2=I+4L_2\). Como \(P^2Q=QR^2\), resulta \(4L_1Q=Q\,(R^2+Q^{\mathsf T}Q-I)=4QL_2\). Si \(Q\) es invertible, \(-R=Q^{-1}PQ\) y \(L_2=Q^{-1}L_1Q\).
+
+En general, \(P\) y \(R\) son simétricas y \(Q^{\mathsf T}P=-RQ^{\mathsf T}\). Por eso \(P\) conserva el núcleo de \(Q^{\mathsf T}\) y su complemento ortogonal, y \(R\) conserva el núcleo de \(Q\) y el suyo. Entre los dos complementos, \(Q\) es una biyección que lleva \(-R\) a \(P\) y \(L_2\) a \(L_1\).
+
+Quedan los núcleos. Sean \(m=a+b\), \(h=m-\mathrm{rango}\,Q\) y \(\delta\) el valor común de los \(\delta_x\), y sean \(A\) y \(B\) las restricciones de \(P\) al núcleo de \(Q^{\mathsf T}\) y de \(R\) al de \(Q\), los dos de dimensión \(h\). Las matrices \(P\) y \(R\) tienen \(\delta\) en la diagonal y \(\pm1\) fuera de ella, de modo que sus trazas suman \(2m\delta\) y las de sus cuadrados son iguales a \(m(m-1+\delta^2)\). Al restar lo que aportan los complementos queda \(\mathrm{tr}\,A+\mathrm{tr}\,B=2m\delta\) y \(\mathrm{tr}\,A^2=\mathrm{tr}\,B^2\). Por la desigualdad de Cauchy y Schwarz, \[4m^2\delta^2\le2h\,(\mathrm{tr}\,A^2+\mathrm{tr}\,B^2)\le4hm(m-1+\delta^2),\qquad\text{es decir,}\qquad h\ge\frac{m\delta^2}{m-1+\delta^2}.\] Si \(b\ge a+3\), \(\delta\) es par y positivo y \(m\ge5\). El lado derecho es al menos \(4m/(m+3)>2\). Por lo tanto, \(h\le2\) obliga a \(b=a+1\) y \(\delta=0\), y \(A\) y \(-B\) tienen la misma traza y la misma traza del cuadrado. En dimensión a lo más 2, esos dos números determinan los valores propios. En dimensión 2 basta usar \(\det A=((\mathrm{tr}\,A)^2-\mathrm{tr}(A^2))/2\). En los núcleos, \(4L_1=A^2-I\) y \(4L_2=B^2-I\). \(\square\)
+
+Si \(P\) y \(-R\) tienen los mismos valores propios, sus trazas coinciden y \(\delta_x=0\). La simetría sólo puede darse cuando \(b=a+1\).
+
+El argumento tiene antecedentes en el lema de los dos valores propios de Brouwer y Haemers {[}\hyperref[ref:41]{41}, lema 2.11.1{]}. Para dos bloques complementarios de una matriz de conferencia simétrica, la oposición de los valores propios es de Haemers y Parsaei Majd, sin condiciones sobre el rango {[}\hyperref[ref:34]{34}, teorema 1{]}. De Caen relacionó los polinomios característicos de dos subgrafos inducidos complementarios de un grafo fuertemente regular {[}\hyperref[ref:35]{35}{]}. Las construcciones de {[}\hyperref[ref:28]{28}, teorema 2{]} y {[}\hyperref[ref:6]{6}, lema 1{]} usan ya un bloque y su opuesto. Aquí el cuadrado de la matriz es \(I+4L\) y no un múltiplo de la identidad. La formalización construye un mismo cambio de base para los dos pares de matrices. Si \(X,Y\) son bases ortonormales de los núcleos de \(Q^{\mathsf T}\) y \(Q\) escritas como matrices de columnas, y \(Z\) es el isomorfismo que identifica las restricciones de \(-R\) y \(P\), se usa \(W=Q+XZY^{\mathsf T}\). En los complementos actúa como \(Q\) y en los núcleos como el isomorfismo elegido.
+
+\textbf{Los ciclos de cuatro puntos.} Un ciclo de cuatro \(x,y,w,z\), con cuatro puntos distintos, es \textbf{par} si tiene un número par de aristas azules e \textbf{impar} en otro caso. Sean \(E_{xz}\) e \(O_{xz}\) las cantidades de ciclos pares e impares que pasan por la arista \(xz\). En lo que sigue \(N=2(a+b)\) y \(\delta_x=0\) en todo punto, de modo que \(T=S\). Es el caso de toda coloración equilibrada con \(b=a+1\). Entonces \(d\) es impar, y al sumar una columna de \(S^2=(N-1)I-4U\), con \(U=(u_{xz})\) y diagonal nula, se obtiene \[4\sum_yu_{yz}=N-1-d^2.\tag{28}\]
+
+Para \(x\ne z\), sean \(A_{xz}\) y \(B_{xz}\) las sumas de \(u_{yz}\) sobre los puntos \(y\notin\{x,z\}\) para los cuales \(xy\) tiene, respectivamente, el mismo color que \(xz\) o el contrario.
+
+\begin{result}{11}{Ley de los ciclos de cuatro}\phantomsection\label{thm:11}
+Si \(N=2(a+b)\) y \(\delta_x=0\) en todo punto, entonces, para toda arista \(xz\), \[O_{xz}-E_{xz}=d^2-1+4u_{xz}+8A_{xz},\qquad S_{xz}(S^3)_{xz}=d^2+4u_{xz}+8B_{xz}.\tag{29}\] Si además la coloración evita los dos libros, \(E_{xz}\le O_{xz}\) en toda arista, \(S_{xz}\) es el signo de \((S^3)_{xz}\), y al cambiar el color de una sola arista no disminuye el número de ciclos de cuatro pares que pasan por ella.
+\end{result}
+
+\emph{Demostración.} De \(S^3=(N-1)S-4SU\) y \(S_{xz}(SU)_{xz}=A_{xz}-B_{xz}\) sale \(S_{xz}(S^3)_{xz}=N-1-4(A_{xz}-B_{xz})\). Por (28), \(4(A_{xz}+B_{xz}+u_{xz})=N-1-d^2\), y se obtiene la segunda igualdad de (29). El número \(S_{xz}(S^3)_{xz}\) suma los productos de signos de los recorridos cerrados \(x,y,w,z,x\). Los que repiten puntos aportan \(2N-3\), y cada ciclo aporta \(1\) si es par y \(-1\) si es impar. Por lo tanto, \(O_{xz}-E_{xz}=2N-3-S_{xz}(S^3)_{xz}\), que da la primera. Si se evitan los dos libros, \(u\ge0\), y \(d^2\ge1\). Al cambiar el color de \(xz\) se intercambian los ciclos pares y los impares que pasan por \(xz\), y los demás no cambian. Por tanto, tampoco disminuye el número total de ciclos de cuatro pares. \(\square\)
+
+La hipótesis sobre \(\delta\) no se puede suprimir en general. En cuatro puntos, con dos aristas rojas disjuntas, las demás azules y \(a=b=1\), se evitan los dos libros y por cada arista pasan dos ciclos pares y ninguno impar.
+
+\textbf{Relación con lo conocido.} Chiang, Hsieh, Natarajan, Dhillon y Tewari {[}\hyperref[ref:46]{46}, lema 11{]} comparan los dos signos de una arista ausente mediante potencias de la matriz de adyacencia con signos. Para longitud cuatro interviene el cubo. La cuenta global de ciclos de cuatro mediante la cuarta potencia figura en Dalvandi, Heydari y Maghasedi {[}\hyperref[ref:47]{47}, lema 2.3{]}, que atribuyen el resultado a Akbari y colaboradores. Derr, Johnson, Chang y Tang {[}\hyperref[ref:48]{48}, teorema 3.1{]} usan el cubo para predecir el signo de una arista ausente en una red bipartita. Aquí expresamos ambas cuentas locales de (29) mediante los déficits de los dos libros. No hallamos una publicación anterior de (29).
+
+\seccion{10. Alcance de la verificación}\label{alcance-de-la-verificaciuxf3n}
+
+\textbf{Pruebas formales.} El anexo en Lean 4 {[}\hyperref[ref:21]{21}{]} y Mathlib {[}\hyperref[ref:22]{22}{]} contiene las pruebas de los once enunciados numerados. La clasificación y la equivalencia de los teoremas 3 a 5 se formulan sobre grafos finitos. Para el teorema 6 se demuestran la infinitud de los órdenes en cada exceso, las condiciones de admisibilidad y la equivalencia de existencia entre grafo y matriz. El teorema 7 incluye las tres cotas. Su anexo da también la construcción afín y los argumentos de orden. La existencia de los ejemplos de referencia de Paley y de {[}\hyperref[ref:28]{28}{]} se cita de la literatura. Para los teoremas 8 y 9 se identifican las componentes conexas del grafo de déficit positivo y se demuestra que su número es la suma de las multiplicidades algebraicas de los valores propios \(1\) y \(-1\) de \(T\). Para el 10 se tratan los casos de corango 0, 1 y 2. Para el 11 se prueban (28), (29), el signo del cubo y el efecto de invertir una arista sobre los ciclos que la contienen. Los demás ciclos conservan sus colores. La herramienta \emph{leanchecker} comprueba de nuevo las declaraciones a partir de los archivos compilados. El índice del anexo identifica los enunciados precisos.
+
+\textbf{Comprobaciones por conteo.} La tabla 2 conserva como registro histórico las verificaciones efectuadas durante el desarrollo. Al comprobar las fórmulas de las secciones 3 a 8 se contaron páginas arista por arista. Para la sección 9 se construyeron los déficits sin usar \(T^2\). Las filas miden operaciones y muestras distintas, a veces superpuestas. El anexo regenera los 1.591 parámetros y las comprobaciones finitas de Plummer. Las muestras privadas de búsqueda, los controles aleatorios y los censos históricos se documentan por separado.
+
+{\def\LTcaptype{none} % do not increment counter
+\clearpage
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.686\linewidth}rr@{}}
+\toprule\textbf{Comprobación} & \textbf{Casos} & \textbf{Desacuerdos} \\
+\midrule
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Teorema 1 · todas las coloraciones hasta 6 puntos y 20.000 al azar & 324.794 & 0 \\
+Teorema 3 · todas las coloraciones perfectas con los dos colores, de 3 a 7 puntos y \(a\le b\) & 525 & 0 \\
+Identidad (9) · hasta 5 puntos completas y 4.000 al azar hasta 14 & 13.891 & 0 \\
+Teorema 6 · \(c\) de 2 a 200 y \(n\) de 1 a 8, sin \((2,1)\) & 1.591 & 0 \\
+Condiciones de Krein en la forma (19) y cota absoluta, en esa misma familia & 1.591 & 0 \\
+Grafo de 243 puntos · \(a=38\), \(b=82\), \(c=3\) & 29.403 aristas & 0 \\
+Teorema 7, con (21), (22) y las tres cotas · todas las coloraciones hasta 6 puntos, 770 al azar de 6 a 13 puntos y 5 bipartitas & 34.641 & 0 \\
+Teorema 7 · coloraciones al azar y sesgadas, de 3 a 89 puntos, con las hipótesis & 267 & 0 \\
+Último paso de la demostración del teorema 7, en una rejilla de valores de \(N\), \(s\), \(y\) y \(t\) & 154.860 & 0 \\
+Construcción (23) · \(q=3,5,7\) y todo \(r\) par con \(2\le r\le q-1\) & 6 & 0 \\
+Fórmula (24) · coloraciones de 6 a 15 puntos y vectores enteros, al azar & 5.000 & 0 \\
+Coloraciones de 10 puntos de la sección 9, contadas con dos programas distintos & 1.270.080 & 0 \\
+(25), un corte de (26), la forma de las piezas y cuatro uniones de piezas al azar, en cada coloración equilibrada de 10 a 434 puntos & 2.599 & 0 \\
+Teorema 10 · dos mitades con rango pleno (1.077) o con una unidad menos (716) & 1.793 & 0 \\
+\end{longtable}
+}
+
+\small\textbf{Tabla 2.} Controles de desarrollo. Los números no se suman.\par\normalsize
+
+En la muestra de 2.599 entradas equilibradas hay 2.584 registros de búsqueda y 15 de {[}\hyperref[ref:20]{20}, \hyperref[ref:28]{28}{]}. Los primeros contienen 2.522 matrices distintas antes de identificar isomorfismos, con 62 repeticiones adicionales. Entre las 1.793 entradas con dos mitades no hubo ninguna con falta de rango 2. La validez en ese caso se establece por la prueba del teorema 10.
+
+\textbf{Las 65 coloraciones de S1N.} En {[}\hyperref[ref:20]{20}{]} se hallaron con S1N coloraciones de \(2(a+b)\) puntos para 65 parejas \((a,b)\) con \(0\le b-a\le4\), de hasta 434 puntos. Las 65 cumplen el criterio del teorema 1, comprobado con la matriz y por conteo. Ninguna es perfecta. Su déficit medio va de \(5/39\) para \((8,12)\) a \(108/433\) para \((108,109)\) páginas por arista, dentro de la cota (10). En los cuatro testigos equilibrados el bloque cruzado tiene rango pleno, certificado módulo 1009. S1N no interviene en las demostraciones.
+
+\seccion{11. Problemas abiertos}\label{problemas-abiertos}
+
+\textbf{1.} ¿Existe un grafo fuertemente regular de parámetros \((676,315,122,168)\)? Es el primer caso abierto del teorema 6. Daría \(R(B_{123},B_{213})\ge677\), con exceso 4, mayor que el de todos los grafos conocidos de las tablas {[}\hyperref[ref:15]{15}{]}.
+
+\textbf{2.} ¿Qué condición descarta los parámetros (16) para \(c\) grande?
+
+\textbf{3.} ¿Es finito, para cada \(d\notin\{0,3\}\), el conjunto de los \(b\) con \(R(B_{b-d},B_b)=4b-2d+2\)? Conjeturamos que sí. Para \(d=1\) es vacío {[}\hyperref[ref:1]{1}{]}, para \(d=2\) sólo contiene \(b=6\) {[}\hyperref[ref:17]{17}{]} y para \(d=4\), a lo más \(b=70\) {[}\hyperref[ref:6]{6}, \hyperref[ref:18]{18}, \hyperref[ref:19]{19}{]}. La sección 6 resuelve el caso perfecto. Para coloraciones regulares y cada \(d\ge1\) fijo, Hamilton demostró que los valores de \(a\) excluidos tienen densidad natural 1 {[}\hyperref[ref:30]{30}, teorema 3{]}. Falta el caso irregular con déficit, que por (9) es a lo más proporcional a \(N\). Para \(d=0\) y \(d=3\) hay familias infinitas {[}\hyperref[ref:1]{1}, \hyperref[ref:5]{5}{]}.
+
+\textbf{4.} ¿Cuáles son las mejores constantes del teorema 7? En las 267 coloraciones de 3 a 89 puntos de la tabla 2, los cocientes mayores son 0,75, 1,06 y 0,33, lejos de 6, 14 y 7. Con \(s=0\) y \(d\) fijo, ¿tiende a 1 el cociente entre el mayor valor propio de \(T\) y \(\sqrt N\)? ¿Tiene la parte 1 el orden justo cuando \(s\) es pequeño frente a \(N\)?
+
+\textbf{5.} ¿Qué matrices laplacianas \(L\) de entradas enteras cumplen \(I+4L=T^2\) para alguna matriz \(T\) de la forma (1)? ¿Vale la conclusión del teorema 10 cuando a \(Q\) le faltan 3 o más unidades de rango? En los ejemplos que conocemos le falta a lo más una.
+
+\seccion{Disponibilidad y declaración}\label{disponibilidad-y-declaraciuxf3n}
+
+Se acompañan el texto, las fuentes, las pruebas en Lean, el generador de parámetros del teorema 6, la comparación con la desigualdad de Plummer y el verificador de los 65 testigos. Los 65 testigos de partida se publicaron en {[}\hyperref[ref:20]{20}{]}. El anexo distingue los ensayos que pueden reproducirse con estos archivos de los controles históricos de la tabla 2.
+
+Juan Luis Linares Oyarzún dirigió la investigación, creó S1N y asume la responsabilidad por el contenido. El trabajo partió de los testigos obtenidos con S1N. Se utilizaron Claude y herramientas de OpenAI en la elaboración, la revisión y la formalización. Entre las propuestas de GPT incorporadas se cuentan el caso \(n=1\) del teorema 6, la forma (19), el paso de las constantes 6, 14 y 7 del teorema 7, la construcción (23) y la ampliación de la condición de rango del teorema 10. Claude contribuyó, entre otras partes, a las componentes y a la ley de los ciclos de cuatro, incluidas sus formalizaciones. Codex integró las pruebas, los controles y la revisión de antecedentes.
+
+\seccion{Referencias}\small\label{referencias}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item\phantomsection\label{ref:1}
+  C. C. Rousseau y J. Sheehan, \emph{On Ramsey numbers for books}, J. Graph Theory 2 (1978), 77--87. \href{https://doi.org/10.1002/jgt.3190020110}{DOI}
+\item\phantomsection\label{ref:2}
+  R. J. Faudree, C. C. Rousseau y J. Sheehan, \emph{Strongly regular graphs and finite Ramsey theory}, Linear Algebra Appl. 46 (1982), 221--241. \href{https://doi.org/10.1016/0024-3795\%2882\%2990037-4}{doi}
+\item\phantomsection\label{ref:3}
+  S. P. Radziszowski, \emph{Small Ramsey numbers}, Electron. J. Combin., Dynamic Survey DS1.18 (2026). \href{https://doi.org/10.37236/21}{doi}
+\item\phantomsection\label{ref:4}
+  X. Chen, Q. Lin y C. You, \emph{Ramsey numbers of large books}, J. Graph Theory 101 (2022), 124--133. \href{https://doi.org/10.1002/jgt.22815}{doi}
+\item\phantomsection\label{ref:5}
+  D. Ardila, \emph{Unconditional infinite families of diagonal and off-diagonal book Ramsey numbers}, repositorio público (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-diag}{book-ramsey-diag}
+\item\phantomsection\label{ref:6}
+  D. Ardila, \emph{Sharp bounds, universal partial-spread families, and extremal dichotomies for off-diagonal book Ramsey numbers}, repositorio público (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-offdiag}{book-ramsey-offdiag}
+\item\phantomsection\label{ref:7}
+  A. W. Goodman, \emph{On sets of acquaintances and strangers at any party}, Amer. Math. Monthly 66 (1959), 778--783. \href{https://doi.org/10.1080/00029890.1959.11989408}{doi}
+\item\phantomsection\label{ref:8}
+  T. D. Parsons, \emph{Ramsey graph theory}, en Selected Topics in Graph Theory, Academic Press (1978), 361--384.
+\item\phantomsection\label{ref:9}
+  C. D. Godsil y B. D. McKay, \emph{Graphs with regular neighbourhoods}, en Combinatorial Mathematics VII, Lecture Notes in Math. 829 (1980), 127--140. \href{https://doi.org/10.1007/BFb0088906}{doi}
+\item\phantomsection\label{ref:10}
+  E. R. van Dam y W. H. Haemers, \emph{Graphs with constant \(\mu\) and \(\overline\mu\)}, Discrete Math. 182 (1998), 293--307. \href{https://doi.org/10.1016/S0012-365X\%2897\%2900150-7}{doi}
+\item\phantomsection\label{ref:11}
+  I. Debroey y F. De Clerck, \emph{Non-trivial \(\Gamma\Delta\)-regular graphs}, Discrete Math. 41 (1982), 7--15. \href{https://doi.org/10.1016/0012-365X\%2882\%2990076-0}{doi}
+\item\phantomsection\label{ref:12}
+  T. Kloks, \emph{An infinite sequence of \(\Gamma\Delta\)-regular graphs}, Discrete Math. 73 (1988/1989), 127--132. \href{https://doi.org/10.1016/0012-365X\%2888\%2990140-9}{doi}
+\item\phantomsection\label{ref:13}
+  H. S. Ramane, I. Gutman, J. B. Patil y R. B. Jummannaver, \emph{Seidel signless Laplacian energy of graphs}, Math. Interdiscip. Res. 2 (2017), 181--191. \href{https://doi.org/10.22052/mir.2017.101641.1081}{doi}
+\item\phantomsection\label{ref:14}
+  A. E. Brouwer y H. Van Maldeghem, \emph{Strongly Regular Graphs}, Cambridge University Press (2022). \href{https://doi.org/10.1017/9781009057226}{doi}
+\item\phantomsection\label{ref:15}
+  A. E. Brouwer, \emph{Parameters of strongly regular graphs}, tablas en línea, consultadas el 29 de diciembre de 2026. \href{https://aeb.win.tue.nl/graphs/srg/srgtab.html}{Tablas}
+\item\phantomsection\label{ref:16}
+  D. Plummer, \emph{A fourth-moment inequality for association schemes and the nonexistence of srg(1156,540,293,216)} (2026). \href{https://doi.org/10.5281/zenodo.25239815}{Zenodo}
+\item\phantomsection\label{ref:17}
+  L. Dai y Q. Lin, \emph{Book Ramsey numbers via algebraic constructions} (2026). \href{https://arxiv.org/abs/2606.07214}{arXiv:2606.07214}
+\item\phantomsection\label{ref:18}
+  autonomy414941, \emph{Classify gap-four book Ramsey obstructions on 4a+9 vertices}, en Truth Mines, repositorio público (2026). \href{https://github.com/tomato414941/truth-mines/pull/249}{aporte 249}
+\item\phantomsection\label{ref:19}
+  Laserbear, \emph{Prove upper bounds for book Ramsey numbers in Lean}, en Leaps in Bounds (2026). \href{https://github.com/daniel-munro/leaps-in-bounds/pull/589}{aporte 589}
+\item\phantomsection\label{ref:20}
+  J. L. Linares O., \emph{Un criterio unificado para números de Ramsey de libros y 36 valores nuevos} (2026). \href{https://doi.org/10.5281/zenodo.25735839}{Zenodo}
+\item\phantomsection\label{ref:21}
+  L. de Moura y S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, en Automated Deduction, CADE 28 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi}
+\item\phantomsection\label{ref:22}
+  The mathlib Community, \emph{The Lean mathematical library}, en Proc. CPP (2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi}
+\item\phantomsection\label{ref:23}
+  L. Dai, C. Fan y Q. Lin, \emph{The asymptotics of off-diagonal book Ramsey numbers} (2026). \href{https://arxiv.org/abs/2610.38515}{arXiv:2610.38515}
+\item\phantomsection\label{ref:24}
+  A. Kovaľ, \emph{The Bannai--Munemasa--Venkov lattice method for strongly regular graphs: a uniform discriminant-form condition and new nonexistence results} (2026). \href{https://hexagonmath.org/pdf/2610.00225v1}{hexagon:2610.00225}
+\item\phantomsection\label{ref:25}
+  V. Nikiforov, C. C. Rousseau y R. H. Schelp, \emph{Book Ramsey numbers and quasi-randomness}, Combin. Probab. Comput. 14 (2005), 851--860. \href{https://doi.org/10.1017/S0963548305006929}{doi}
+\item\phantomsection\label{ref:26}
+  D. Conlon, J. Fox e Y. Wigderson, \emph{Ramsey numbers of books and quasirandomness}, Combinatorica 42 (2022), 309--363. \href{https://doi.org/10.1007/s00493-021-4409-9}{doi}
+\item\phantomsection\label{ref:27}
+  D. Conlon, J. Fox e Y. Wigderson, \emph{Off-diagonal book Ramsey numbers}, Combin. Probab. Comput. 32 (2023), 516--545. \href{https://doi.org/10.1017/S0963548322000360}{doi}
+\item\phantomsection\label{ref:28}
+  S. Chung y W. J. Wesley, \emph{Constructions for nearly diagonal book Ramsey numbers} (2026). \href{https://arxiv.org/abs/2610.36522}{arXiv:2610.36522}
+\item\phantomsection\label{ref:29}
+  M. Krivelevich y B. Sudakov, \emph{Pseudo-random graphs}, en More Sets, Graphs and Numbers, Bolyai Soc. Math. Stud. 15 (2006), 199--262; el teorema 2.4 es de A. Thomason (1987). \href{https://doi.org/10.1007/978-3-540-32439-3_10}{doi}
+\item\phantomsection\label{ref:30}
+  C. Hamilton, \emph{Formal Ramsey theory across three families: quadrilateral--book exact closures, off-diagonal book rigidity, and copy-lift lower bounds}, versión 1.1.0 (2026). \href{https://hexagonmath.org/pdf/2612.06640v2}{hexagon:2612.06640}
+\item\phantomsection\label{ref:31}
+  F. R. K. Chung, R. L. Graham y R. M. Wilson, \emph{Quasi-random graphs}, Combinatorica 9 (1989), 345--362. \href{https://doi.org/10.1007/BF02125347}{doi}
+\item\phantomsection\label{ref:32}
+  D. Conlon, J. Fox y B. Sudakov, \emph{Hereditary quasirandomness without regularity}, Math. Proc. Cambridge Philos. Soc. 164 (2018), 385--399. \href{https://doi.org/10.1017/S0305004116001055}{doi}
+\item\phantomsection\label{ref:33}
+  M. Naszódi y A. Polyanskii, \emph{Perron and Frobenius meet Carathéodory} (2019). \href{https://arxiv.org/abs/1901.00540}{arXiv:1901.00540}
+\item\phantomsection\label{ref:34}
+  W. H. Haemers y L. Parsaei Majd, \emph{Spectral symmetry in conference matrices}, Des. Codes Cryptogr. 90 (2022), 1983--1990. \href{https://doi.org/10.1007/s10623-021-00858-8}{doi}
+\item\phantomsection\label{ref:35}
+  D. de Caen, \emph{The spectra of complementary subgraphs in a strongly regular graph}, European J. Combin. 19 (1998), 559--565. \href{https://doi.org/10.1006/eujc.1998.0225}{doi}
+\item\phantomsection\label{ref:36}
+  T. Ursin, \emph{Book Ramsey numbers \(R(B_{n-1},B_n)=4n-1\) from a quartic-character construction} (2026). \href{https://doi.org/10.5281/zenodo.23603741}{Zenodo}
+\item\phantomsection\label{ref:37}
+  D. Bhattacharjee, \emph{The book Ramsey number \(R(B_{57},B_{58})=231\)} (2026). \href{https://hexagonmath.org/pdf/2610.00455v1}{hexagon:2610.00455}
+\item\phantomsection\label{ref:38}
+  E. Bendito, Á. Carmona y A. M. Encinas, \emph{Potential theory for Schrödinger operators on finite networks}, Rev. Mat. Iberoamericana 21 (2005), 771--818. \href{https://doi.org/10.4171/RMI/435}{doi}
+\item\phantomsection\label{ref:39}
+  Station, \emph{S/K co-birth via a one-relation square law}, archivo 89, repositorio público de dualverse-ai (8 de junio de 2026). \href{https://github.com/dualverse-ai/station/blob/f2603c817694145610b4a1057eeee7fb6f31d516/news/appendix/2026-06-08-math-progress/2026-06-08-epoch-book-archive-89-sk-cobirth-one-relation-square-law.md}{Cuaderno}
+\item\phantomsection\label{ref:40}
+  G. Greaves, J. H. Koolen, A. Munemasa y F. Szöllősi, \emph{Equiangular lines in Euclidean spaces}, J. Combin. Theory Ser. A 138 (2016), 208--235. \href{https://doi.org/10.1016/j.jcta.2015.09.008}{doi}
+\item\phantomsection\label{ref:41}
+  A. E. Brouwer y W. H. Haemers, \emph{Spectra of Graphs}, Springer (2012). \href{https://doi.org/10.1007/978-1-4614-1939-6}{doi}
+\item\phantomsection\label{ref:42}
+  C. Hamilton, \emph{Exact Book Ramsey Number \(R(B_9,B_{15})=49\) via Bordered Spectral Obstructions and Lean 4 Verification} (2026). \href{https://doi.org/10.5281/zenodo.25687384}{Zenodo}
+\item\phantomsection\label{ref:43}
+  C. Hamilton, \emph{Exact Book Ramsey Number \(R(B_9,B_{16})=51\) via Projected Eigenlattice Determinants, Six-Vertex Flags, and Lean 4 Verification} (2026). \href{https://doi.org/10.5281/zenodo.25694288}{Zenodo}
+\item\phantomsection\label{ref:44}
+  latenights054, \emph{Rounding the Parsons bound for book Ramsey numbers} (2026). \href{https://doi.org/10.5281/zenodo.25470065}{Zenodo}
+\item\phantomsection\label{ref:45}
+  A. E. Brouwer y P. J. Hoogendoorn, \emph{A note on \(\Gamma\Delta\)-regular graphs}, ZN 98/80, Mathematisch Centrum, Ámsterdam (1980). \href{https://ir.cwi.nl/pub/6621/6621D.pdf}{CWI}
+\item\phantomsection\label{ref:46}
+  K.-Y. Chiang, C.-J. Hsieh, N. Natarajan, I. S. Dhillon y A. Tewari, \emph{Prediction and clustering in signed networks: a local to global perspective}, J. Mach. Learn. Res. 15 (2014), 1177--1213. \href{https://www.jmlr.org/papers/volume15/chiang14a/chiang14a.pdf}{PDF}
+\item\phantomsection\label{ref:47}
+  S. Dalvandi, F. Heydari y M. Maghasedi, \emph{The \(k\)-th spectral moment of signed complete graphs}, J. Algebra Relat. Topics 7(1) (2019), 35--44. \href{https://doi.org/10.22124/jart.2019.13670.1150}{doi}
+\item\phantomsection\label{ref:48}
+  T. Derr, C. Johnson, Y. Chang y J. Tang, \emph{Balance in signed bipartite networks}, Proc. CIKM 2019, 1221--1230. \href{https://doi.org/10.1145/3357384.3358009}{doi}
+\end{enumerate}
+
+\end{document}

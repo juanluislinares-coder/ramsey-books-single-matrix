@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Para citar el artículo, use la referencia preferida. Cite por separado la fuente de los 65 testigos si los utiliza."
+type: software
+license: Apache-2.0
+title: "Una matriz para los números de Ramsey de libros. Anexo formal en Lean 4"
+version: "1.1.0"
+authors:
+  - family-names: "Linares Oyarzún"
+    given-names: "Juan Luis"
+    orcid: "https://orcid.org/0009-0007-6510-8409"
+repository-code: "https://github.com/juanluislinares-coder/ramsey-books-single-matrix"
+keywords:
+  - "book Ramsey numbers"
+  - "strongly regular graphs"
+  - "quasirandomness"
+  - "Lean 4"
+preferred-citation:
+  type: generic
+  license: CC-BY-4.0
+  title: "Una matriz para los números de Ramsey de libros"
+  authors:
+    - family-names: "Linares Oyarzún"
+      given-names: "Juan Luis"
+      orcid: "https://orcid.org/0009-0007-6510-8409"
+  doi: "10.5281/zenodo.25761533"
+  year: 2026
+  version: "1.1.0"
